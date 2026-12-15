@@ -1,1238 +1,1582 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2026 WBC 應援之旅</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Russo+One&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
-
-    <style>
-        /* --- Light Morandi x Baseball x iOS 26 Design System --- */
-        :root {
-            --radius-l: 32px; --radius-m: 20px; --radius-s: 12px;
-            --font-stack: "Microsoft JhengHei", "微軟正黑體", sans-serif;
-            --font-sport: 'Russo One', sans-serif; 
-            --font-ukiyo: 'Noto Serif JP', serif;
-            
-            /* Light Mode */
-            --bg-base: #F5F5F0; --text-main: #444444; --text-sub: #666666; --text-muted: #999999;
-            --m-blue: #7D8A93; --m-red: #B87878; --m-green: #9EAFA2; --m-tan: #D6C6B0;
-            --m-grey: #A0A0A0; --m-gold: #C5A065;
-            --glass-bg: rgba(255, 255, 255, 0.85); --glass-border: rgba(255, 255, 255, 0.9); --glass-blur: blur(35px);
-            --shadow-soft: 0 10px 30px -5px rgba(125, 138, 147, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.9);
-            
-            /* Header Specific */
-            --ukiyo-bg: #F4F1EA; --ukiyo-navy: #1D365D; --ukiyo-red: #C63D0F;     
-            --gold-light: #F9E79F; --gold-main: #D4AC0D; --gold-dark: #9A7D0A;
-
-            --table-bg: rgba(255,255,255,0.7); --table-row-hover: rgba(125, 138, 147, 0.05); --highlight-bg: rgba(184, 120, 120, 0.08);
-            
-            --input-bg: rgba(255, 255, 255, 0.6);
-            --nav-bg: rgba(255, 255, 255, 0.25); --nav-blur: blur(50px); --nav-border: rgba(255, 255, 255, 0.3);
-            --nav-active: #444444; --nav-inactive: #888888; 
-            
-            --status-ok: #4CAF50; --status-warn: #FFC107; --status-err: #F44336;
-            --svg-fill: #FFFFFF; --svg-stroke: var(--m-blue);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-base: #121212; --text-main: #E0E0E0; --text-sub: #B0B0B0; --text-muted: #777777;
-                --m-blue: #94A8B3; --m-red: #D18C8C; --m-green: #B3C7B7; --m-tan: #E0D0BA;
-                --glass-bg: rgba(30, 30, 35, 0.75); --glass-border: rgba(255, 255, 255, 0.15);
-                --shadow-soft: 0 10px 40px -5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-                
-                --ukiyo-bg: #2B2B30; --ukiyo-navy: #4A6fa5; --ukiyo-red: #E57373;
-                
-                --table-bg: rgba(44, 44, 46, 0.6); --table-row-hover: rgba(255, 255, 255, 0.05); --highlight-bg: rgba(209, 140, 140, 0.15);
-                --input-bg: rgba(60, 60, 65, 0.6);
-                --nav-bg: rgba(30, 30, 35, 0.35); --nav-border: rgba(255, 255, 255, 0.1);
-                --nav-active: #FFFFFF; --nav-inactive: #888888;
-                --svg-fill: #2C2C2E; --svg-stroke: #94A8B3;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 香港行｜互動式旅遊行程</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            hk: {
+              bg: '#0b1021',
+              card: 'rgba(20, 27, 54, 0.78)',
+              pink: '#ff2e93',
+              gold: '#fbbf24',
+              mint: '#34d399',
+              cyan: '#38bdf8'
             }
+          }
         }
+      }
+    }
+  </script>
+  <style>
+    /* 香港維多利亞港霓虹夜景背景 */
+    body {
+      background: radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.18), transparent 38%),
+                  radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.16), transparent 45%),
+                  linear-gradient(160deg, #090d1c 0%, #111833 50%, #191336 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            font-family: var(--font-stack); margin: 0; padding: 0; color: var(--text-main); background-color: var(--bg-base);
-            -webkit-font-smoothing: antialiased; padding-bottom: 120px; min-height: 100vh; overflow-x: hidden; width: 100%;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            background-image: radial-gradient(circle at 10% 10%, rgba(125, 138, 147, 0.15), transparent 60%), radial-gradient(circle at 90% 20%, rgba(184, 120, 120, 0.1), transparent 50%), radial-gradient(circle at 50% 90%, rgba(158, 175, 162, 0.1), transparent 50%);
-            background-attachment: fixed; background-size: cover; overscroll-behavior-x: none;
-        }
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      background: rgba(19, 26, 51, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
 
-        /* --- Header --- */
-        .ukiyo-header {
-            position: relative; background-color: var(--ukiyo-bg);
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
-            padding: 50px 24px 70px; overflow: hidden; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
-            margin-bottom: 20px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2); text-align: center; border-bottom: 4px solid var(--ukiyo-navy);
-        }
-        .sun-ball { position: absolute; top: -20px; right: -20px; width: 180px; height: 180px; background: var(--ukiyo-red); border-radius: 50%; opacity: 0.15; z-index: 0; }
-        .sun-ball::after { content: ''; position: absolute; width: 140px; height: 140px; border: 4px dashed var(--ukiyo-bg); border-radius: 50%; top: 20px; left: 20px; opacity: 0.5; }
-        .wave-pattern { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: radial-gradient(circle at 10px -7px, transparent 20px, var(--ukiyo-navy) 21px, var(--ukiyo-navy) 23px, transparent 24px) 0 0, radial-gradient(circle at 10px 27px, transparent 20px, var(--ukiyo-navy) 21px, var(--ukiyo-navy) 23px, transparent 24px) 50px 0; background-size: 100px 100px; opacity: 0.3; z-index: 0; }
-        .header-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-        .gold-medal { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 0 0 3px rgba(255,255,255,0.4); margin-bottom: 12px; color: #FFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); position: relative; }
-        .gold-medal::before { content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
-        .gm-text-main { font-family: var(--font-sport); font-size: 12px; line-height: 1; margin-bottom: 2px; }
-        .gm-text-sub { font-family: var(--font-stack); font-size: 9px; font-weight: 900; letter-spacing: 1px; }
-        .ukiyo-title { margin: 0; padding: 0; font-family: var(--font-ukiyo); font-size: 56px; line-height: 1; color: var(--ukiyo-navy); letter-spacing: 0px; text-shadow: 2px 2px 0px rgba(244, 241, 234, 0.8); position: relative; }
-        .ukiyo-year { font-family: var(--font-sport); font-size: 20px; color: var(--m-gold); letter-spacing: 6px; margin-top: 5px; font-weight: 400; }
-        .decor-line { width: 40px; height: 4px; background: var(--ukiyo-red); margin: 10px auto 0; border-radius: 2px; }
+    /* 霓虹發光字體 */
+    .neon-title {
+      text-shadow: 0 0 12px rgba(255, 46, 147, 0.65), 0 0 28px rgba(255, 46, 147, 0.35);
+    }
+    .neon-gold {
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
 
-        /* --- Sync Status --- */
-        .sync-container { position: absolute; top: 15px; left: 15px; z-index: 1000; display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        @media (prefers-color-scheme: dark) { .sync-container { background: rgba(30, 30, 35, 0.6); border: 1px solid rgba(255,255,255,0.1); } }
-        .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); transition: background 0.3s; }
-        .sync-text { font-size: 10px; font-weight: 700; color: var(--text-sub); width: 85px; text-align: left; }
-        .sync-dot.active { background: var(--status-ok); box-shadow: 0 0 5px var(--status-ok); }
-        .sync-dot.working { background: var(--status-warn); animation: pulse-warn 1s infinite; }
-        .sync-dot.error { background: var(--status-err); }
-        @keyframes pulse-warn { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+    /* 隱藏橫向捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
-        /* --- Navigation --- */
-        .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 280px; background: var(--nav-bg); backdrop-filter: var(--nav-blur); -webkit-backdrop-filter: var(--nav-blur); border: 1px solid var(--nav-border); height: 50px; border-radius: 30px; display: flex; justify-content: space-evenly; align-items: center; z-index: 1000; box-shadow: 0 5px 25px rgba(0,0,0,0.15); }
-        .nav-item { flex: 0 0 auto; width: 60px; text-align: center; cursor: pointer; color: var(--nav-inactive); font-size: 9px; font-weight: 700; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .nav-item.active { color: var(--nav-active); transform: translateY(-2px); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
-        .nav-icon { font-size: 18px; display: block; margin-bottom: 0; }
+    /* 彈跳動畫 Modal (Spring Animation) */
+    @keyframes springIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(24px); }
+      60% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+      80% { transform: scale(0.98) translateY(2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .spring-modal {
+      animation: springIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
 
-        .sub-nav-wrapper { position: sticky; top: 10px; z-index: 900; margin: 0 20px 15px; display: none; }
-        .sub-nav-wrapper.active { display: block; animation: fadeIn 0.3s ease; }
-        .sub-tabs-container { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 50px; padding: 4px; display: flex; justify-content: flex-start; gap: 4px; overflow-x: auto; scrollbar-width: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .sub-tabs-container::-webkit-scrollbar { display: none; }
-        .sub-tab-btn { flex: 0 0 auto; border: none; background: transparent; padding: 8px 16px; border-radius: 40px; font-family: var(--font-stack); font-size: 13px; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease; text-align: center; font-weight: 600; min-width: 50px; }
-        .sub-tab-btn.active { background: var(--text-main); color: var(--bg-base); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    /* 自訂核取方塊 */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 0.4rem;
+      border: 2px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-checkbox:checked {
+      background: #34d399;
+      border-color: #34d399;
+    }
+    .custom-checkbox:checked::after {
+      content: '✓';
+      color: #064e3b;
+      font-weight: 900;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .custom-checkbox.pink:checked {
+      background: #ff2e93;
+      border-color: #ff2e93;
+    }
+    .custom-checkbox.pink:checked::after {
+      color: #ffffff;
+    }
+    .custom-checkbox.cyan:checked {
+      background: #38bdf8;
+      border-color: #38bdf8;
+    }
+    .custom-checkbox.cyan:checked::after {
+      color: #0c4a6e;
+    }
 
-        /* --- Content Layout --- */
-        .view-section { display: none; }
-        .view-section.active { display: block; }
-        .day-content { display: none; padding: 10px 20px 20px; }
-        .day-content.active { display: block; }
-        
-        .slider-viewport { overflow: hidden; width: 100%; position: relative; }
-        .slider-track { display: flex; width: 100%; align-items: flex-start; will-change: transform, height; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), height 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
-        .slider-track > .day-content { display: block !important; min-width: 100%; opacity: 1; padding: 10px 20px 20px; box-sizing: border-box; }
-
-        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .anim-up { animation: slideUp 0.4s ease-out; }
-
-        /* --- Components --- */
-        .flight-widget { margin: 0 20px 15px; padding: 20px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: var(--shadow-soft); display: flex; justify-content: space-between; align-items: center; position: relative; }
-        .flight-widget::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 8px; right: 8px; border: 1px dashed rgba(125, 138, 147, 0.3); border-radius: 20px; pointer-events: none; }
-        .flight-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; font-weight: 600; }
-        .flight-val { font-family: var(--font-serif); font-size: 20px; font-weight: 800; color: var(--text-main); }
-        .flight-icon { font-size: 18px; color: var(--m-blue); transform: rotate(45deg); opacity: 0.8; }
-        .term-tag { font-size: 10px; background: var(--m-red); color: #fff; padding: 1px 5px; border-radius: 4px; margin-left: 4px; font-family: var(--font-stack); vertical-align: middle; }
-
-        .timeline-item { display: flex; margin-bottom: 30px; position: relative; }
-        .timeline-item::before { content: ''; position: absolute; left: 24px; top: 18px; bottom: -35px; width: 2px; background: linear-gradient(to bottom, var(--m-blue) 0%, rgba(0,0,0,0) 100%); z-index: 0; opacity: 0.3; }
-        .timeline-item:last-child::before { display: none; }
-        .time-col { min-width: 50px; padding-top: 2px; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-        .diamond-dot { width: 12px; height: 12px; background: var(--bg-base); border: 3px solid var(--m-blue); transform: rotate(45deg); margin-bottom: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .time-text { font-size: 15px; font-weight: 700; color: var(--m-blue); background: var(--glass-bg); padding: 2px 5px; border-radius: 6px; }
-
-        .card { flex: 1; margin-left: 15px; padding: 22px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-m); box-shadow: var(--shadow-soft); position: relative; overflow: hidden; transition: transform 0.2s; }
-        .card-title { font-family: var(--font-stack); font-size: 18px; font-weight: 800; margin-bottom: 10px; color: var(--text-main); border-bottom: 1px solid var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .info-grid { display: grid; gap: 10px; }
-        .info-row { font-size: 14px; line-height: 1.6; color: var(--text-sub); display: flex; align-items: baseline; font-weight: 500; }
-        .info-text { flex: 1; word-wrap: break-word; overflow-wrap: break-word; }
-        .badge { flex-shrink: 0; font-size: 11px; font-weight: 700; color: #FFF; padding: 3px 8px; border-radius: 6px; margin-right: 10px; min-width: 28px; text-align: center; letter-spacing: 0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .badge.eat { background: var(--m-red); } .badge.play { background: var(--m-green); } .badge.shop { background: var(--m-tan); color: #444; } .badge.wear { background: var(--m-blue); } .badge.move { background: var(--m-grey); color: #FFF; } .badge.stay { background: #8C8C8C; }
-
-        .card.game-card { background: linear-gradient(135deg, var(--glass-bg), rgba(125, 138, 147, 0.1)); border-left: 4px solid var(--m-blue); }
-        .game-header { font-size: 11px; color: var(--m-blue); letter-spacing: 1px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
-        .game-title { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
-        .analysis-box { background: var(--highlight-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid rgba(184, 120, 120, 0.2); }
-        .analysis-title { font-size: 11px; color: var(--m-red); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 4px; letter-spacing: 1px; }
-        .analysis-text { font-size: 13px; color: var(--text-sub); line-height: 1.6; text-align: justify; font-weight: 400; }
-        .analysis-box ol { padding-left: 18px; margin: 4px 0; }
-        .analysis-box li { margin-bottom: 3px; font-size: 13px; color: var(--text-sub); }
-
-        .nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; box-sizing: border-box; background: rgba(125, 138, 147, 0.15); color: var(--m-blue); font-weight: 700; font-size: 14px; padding: 10px; border-radius: 12px; text-decoration: none; margin-top: 12px; border: 1px solid var(--glass-border); transition: all 0.2s; }
-        .nav-btn:active { background: rgba(125, 138, 147, 0.3); }
-
-        /* Tools */
-        .calc-container { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
-        .calc-row { display: flex; flex-direction: column; gap: 5px; }
-        .calc-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-        .calc-input-wrapper { position: relative; }
-        .calc-input { width: 100%; box-sizing: border-box; background: var(--input-bg); border: 2px solid transparent; border-radius: 16px; padding: 15px 15px 15px 50px; font-size: 28px; font-weight: 700; color: var(--text-main); font-family: var(--font-serif); outline: none; transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
-        .calc-input:focus { border-color: var(--m-blue); background: var(--glass-bg); }
-        .currency-flag { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 24px; }
-        .rate-display { text-align: center; font-size: 13px; color: var(--text-sub); margin-top: 5px; font-weight: 500; }
-        .rate-display span { color: var(--m-red); font-weight: 700; }
-        .rate-source { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-        
-        .add-btn, .reset-btn { position: relative; top: -2px; font-size: 12px; color: #FFF; background: var(--m-red); border: none; cursor: pointer; padding: 4px 14px; font-weight: 700; border-radius: 15px; box-shadow: 0 2px 5px rgba(184,120,120,0.4); transition: transform 0.1s; }
-        .add-btn:active, .reset-btn:active { transform: scale(0.95); }
-        .reset-btn { position: absolute; right: 0; top: -2px; padding: 6px 16px; border-radius: 20px; box-shadow: 0 3px 8px rgba(184,120,120,0.5); letter-spacing: 1px; }
-        .chart-btn { position: relative; top: -2px; font-size: 12px; color: #FFF; background: var(--m-blue); border: none; cursor: pointer; padding: 4px 14px; font-weight: 700; border-radius: 15px; box-shadow: 0 2px 5px rgba(125,138,147,0.4); margin-right: 5px; transition: transform 0.1s; }
-        .chart-btn:active { transform: scale(0.95); }
-
-        /* Packing Table */
-        .packing-table { width: 100%; border-collapse: collapse; margin-top: 5px; table-layout: fixed; }
-        .packing-table th { color: var(--text-muted); font-size: 11px; text-align: left; padding: 5px; border-bottom: 2px solid rgba(125,138,147,0.2); font-weight: 700; }
-        .packing-table td { padding: 8px 5px; border-bottom: 1px solid rgba(125,138,147,0.1); vertical-align: top; }
-        .packing-check { width: 22px; height: 22px; accent-color: var(--m-blue); cursor: pointer; margin-top: 6px; }
-        .packing-input { width: 100%; border: none; background: transparent; font-family: var(--font-stack); font-size: 15px; color: var(--text-main); outline: none; padding: 4px 0; }
-        .packing-input.checked { text-decoration: line-through; opacity: 0.5; }
-        .qty-input { width: 35px; text-align: center; border: none; background: transparent; font-family: var(--font-stack); font-size: 15px; color: var(--text-main); border-bottom: 1px dashed var(--hr-color); }
-        .packing-del { color: var(--text-muted); background: none; border: none; font-size: 20px; padding: 0 5px; cursor: pointer; opacity: 0.5; }
-        .packing-del:hover { color: var(--m-red); opacity: 1; }
-        
-        .packing-textarea {
-            width: 100%; border: none; background: transparent;
-            font-family: var(--font-stack); font-size: 15px; color: var(--text-main);
-            outline: none; padding: 8px 0; resize: none; overflow: hidden;
-            min-height: 24px; line-height: 1.5; box-sizing: border-box; display: block;
-            word-break: break-word; white-space: pre-wrap;
-        }
-        .packing-textarea.checked { text-decoration: line-through; opacity: 0.5; }
-
-        /* Categorized Shopping List */
-        .shop-category { margin-bottom: 20px; border-radius: 12px; background: rgba(255,255,255,0.4); overflow: hidden; border: 1px solid rgba(125, 138, 147, 0.2); }
-        .shop-cat-header { background: rgba(125, 138, 147, 0.15); padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; }
-        .shop-cat-title { font-weight: 800; color: var(--m-blue); font-size: 14px; border: none; background: transparent; outline: none; width: 70%; font-family: var(--font-stack); }
-        .shop-cat-actions { display: flex; gap: 5px; }
-        .shop-item-btn { font-size: 11px; background: var(--m-green); color: white; border: none; border-radius: 10px; padding: 2px 8px; cursor: pointer; }
-        .shop-cat-del { font-size: 16px; color: var(--text-muted); cursor: pointer; background: none; border: none; }
-        .shop-items-container { padding: 5px 10px 10px; }
-        
-        .link-badge { display: inline-block; background: var(--m-blue); color: white; border-radius: 12px; padding: 2px 8px; font-size: 11px; text-decoration: none; font-weight: bold; margin-right: 4px; }
-        .edit-link-btn { background: transparent; border: 1px solid rgba(125,138,147,0.4); color: var(--text-muted); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; }
-        
-        /* Expense Styles */
-        .expense-date-block { margin-bottom: 20px; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); overflow: hidden; }
-        .expense-header { background: rgba(125, 138, 147, 0.15); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
-        .expense-date-input { border: none; background: transparent; font-weight: 800; color: var(--m-blue); font-size: 15px; font-family: var(--font-stack); outline: none; width: 40%; }
-        .expense-summary { font-size: 12px; font-weight: 700; color: var(--text-sub); background: rgba(255,255,255,0.5); padding: 2px 8px; border-radius: 10px; }
-        .expense-body { padding: 10px; }
-        .expense-row { display: flex; gap: 5px; margin-bottom: 8px; align-items: center; }
-        .expense-item-input { flex: 2; padding: 6px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 13px; width: 100%; outline: none; }
-        .expense-price-input { flex: 1; padding: 6px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 13px; width: 100%; outline: none; text-align: right; -moz-appearance: textfield; }
-        .expense-price-input::-webkit-outer-spin-button, .expense-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        .expense-currency { width: 55px; padding: 6px 2px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 11px; outline: none; text-align: center; }
-        .expense-add-row { text-align: center; margin-top: 5px; }
-        .expense-item-btn { font-size: 11px; background: var(--m-tan); color: #444; border: none; border-radius: 10px; padding: 4px 12px; cursor: pointer; font-weight: 700; }
-        .expense-grand-total { font-size: 13px; color: var(--m-blue); font-weight: 700; margin-left: auto; margin-right: 10px; }
-        .expense-cat-select { width: 70px; padding: 6px 2px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 11px; outline: none; text-align: center; }
-
-        /* Chart Modal with Bouncy Effect */
-        .chart-modal {
-            display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;
-            backdrop-filter: blur(5px);
-            opacity: 0; visibility: hidden; pointer-events: none;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .chart-modal.active { opacity: 1; visibility: visible; pointer-events: auto; }
-
-        .chart-content {
-            background: var(--bg-base); width: 90%; max-width: 400px;
-            padding: 20px; border-radius: 20px; position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--glass-border);
-            transform: scale(0.8); opacity: 0;
-            transition: transform 0.3s ease-in, opacity 0.3s ease-in;
-        }
-        .chart-modal.active .chart-content {
-            transform: scale(1); opacity: 1;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease-out;
-        }
-
-        .close-chart { position: absolute; top: 10px; right: 15px; font-size: 24px; color: var(--text-muted); cursor: pointer; background: none; border: none; }
-        .chart-container-box { height: 280px; width: 100%; display: flex; justify-content: center; }
-
-        /* WBC Table */
-        .wbc-table-container { border-radius: var(--radius-m); box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 25px; }
-        .wbc-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--table-bg); table-layout: fixed; }
-        .wbc-table th:first-child, .wbc-table td:first-child { width: 45px; background: var(--m-blue); color: white; font-weight: 700; padding: 12px 5px; text-align: center; white-space: nowrap; }
-        .wbc-table td:first-child { background: transparent; color: var(--text-main); }
-        .wbc-table th:nth-child(2), .wbc-table td:nth-child(2) { padding: 14px 12px; text-align: left; white-space: normal; word-wrap: break-word; }
-        .wbc-table th:nth-child(2) { background: var(--m-blue); color: white; }
-        .wbc-table th:nth-child(3), .wbc-table td:nth-child(3) { width: 50px; padding: 12px 5px; text-align: center; white-space: nowrap; }
-        .wbc-table th:nth-child(3) { background: var(--m-blue); color: white; }
-        .wbc-table tr:last-child td { border-bottom: none; }
-        .wbc-table tr:nth-child(even) { background-color: var(--table-row-hover); }
-        .tpe-highlight { background-color: var(--highlight-bg) !important; }
-        .point-text { display: block; margin-top: 6px; font-size: 13px; color: var(--m-red); font-weight: 500; line-height: 1.5; }
-        .team-name { font-weight: 800; font-size: 18px; color: var(--text-main); display: block; line-height: 1.4; margin-bottom: 2px; }
-        .pool-teams { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--text-sub); line-height: 1.5; }
-    </style>
+    /* 確保所有長文字不撐爆手機版面 */
+    .safe-wrap {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  </style>
 </head>
-<body>
+<body class="pb-24 md:pb-10 antialiased selection:bg-pink-500 selection:text-white">
 
-    <div class="sync-container">
-        <div class="sync-dot" id="sync-dot"></div>
-        <span class="sync-text" id="sync-text">連線中...</span>
-    </div>
+  <!-- Toast 訊息提示 -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-    <div id="chart-modal" class="chart-modal" onclick="if(event.target === this) closeChart()">
-        <div class="chart-content">
-            <button class="close-chart" onclick="closeChart()">×</button>
-            <h3 style="margin:0 0 15px; text-align:center; color:var(--m-blue);">消費統計 (TWD)</h3>
-            <div class="chart-container-box">
-                <canvas id="expenseChart"></canvas>
-            </div>
+  <!-- 主容器 -->
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6">
+
+    <!-- ==================== 1. 頂部視覺標題與即時資訊列 ==================== -->
+    <header class="glass-card rounded-3xl p-4 sm:p-6 mb-4 relative overflow-hidden">
+      <!-- 背景霓虹天際線裝飾 SVG -->
+      <svg class="absolute bottom-0 right-0 w-64 sm:w-80 opacity-15 pointer-events-none text-pink-400" viewBox="0 0 400 120" fill="currentColor">
+        <rect x="20" y="55" width="22" height="65" rx="2"/>
+        <rect x="48" y="30" width="28" height="90" rx="2"/>
+        <polygon points="90,120 105,15 120,120"/>
+        <rect x="130" y="45" width="32" height="75" rx="2"/>
+        <rect x="170" y="20" width="26" height="100" rx="2"/>
+        <rect x="205" y="50" width="36" height="70" rx="2"/>
+        <polygon points="255,120 272,8 289,120"/>
+        <rect x="300" y="40" width="28" height="80" rx="2"/>
+        <rect x="336" y="60" width="44" height="60" rx="2"/>
+      </svg>
+
+      <!-- 頂部列：標題與雲端同步按鈕 -->
+      <div class="flex items-start justify-between gap-3 relative z-10">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/30 mb-2">
+            <span>🇭🇰</span> 維多利亞港霓虹之旅
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white neon-title">
+            2027 香港行
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium safe-wrap">
+            2027/04/23 (五) – 04/27 (二)｜高雄 ✈ 香港 5天4夜
+          </p>
         </div>
-    </div>
 
-    <header class="ukiyo-header">
-        <div class="sun-ball"></div>
-        <div class="wave-pattern"></div>
-        <div class="header-content">
-            <div class="gold-medal">
-                <span class="gm-text-main">TEAM</span>
-                <span class="gm-text-sub">TAIWAN</span>
+        <!-- 雲端同步按鈕 -->
+        <button onclick="openSyncModal()" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 border border-slate-600/60 text-xs sm:text-sm font-semibold text-sky-300 transition active:scale-95">
+          <span>☁️</span>
+          <span class="hidden sm:inline">雲端同步</span>
+          <span id="sync-badge-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+        </button>
+      </div>
+
+      <!-- 自動上傳倒數提示條 -->
+      <div id="auto-sync-bar" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-xs text-sky-200 flex items-center justify-between gap-2 relative z-10">
+        <span id="auto-sync-text">偵測到變更，將於 10 秒後自動同步至雲端...</span>
+        <button onclick="syncUploadNow()" class="underline font-bold text-sky-300 shrink-0">立即上傳</button>
+      </div>
+
+      <!-- 倒數計時器 + 匯率換算器 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 relative z-10">
+        <!-- 出發倒數計時器 -->
+        <div class="rounded-2xl bg-slate-900/65 border border-white/10 p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+              <span>⏳</span> 距離出發 (CX431 11:10)
+            </span>
+            <span class="text-[11px] text-slate-400">UTC+8</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center" id="countdown-grid">
+            <div class="bg-slate-800/80 rounded-xl py-2 border border-white/5">
+              <div id="cd-days" class="text-lg sm:text-xl font-extrabold text-amber-300 neon-gold">--</div>
+              <div class="text-[10px] text-slate-400">天</div>
             </div>
-            <h1 class="ukiyo-title">TOKYO</h1>
-            <div class="ukiyo-year">WBC 2026</div>
-            <div class="decor-line"></div>
+            <div class="bg-slate-800/80 rounded-xl py-2 border border-white/5">
+              <div id="cd-hours" class="text-lg sm:text-xl font-extrabold text-white">--</div>
+              <div class="text-[10px] text-slate-400">時</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-xl py-2 border border-white/5">
+              <div id="cd-mins" class="text-lg sm:text-xl font-extrabold text-white">--</div>
+              <div class="text-[10px] text-slate-400">分</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-xl py-2 border border-white/5">
+              <div id="cd-secs" class="text-lg sm:text-xl font-extrabold text-pink-400">--</div>
+              <div class="text-[10px] text-slate-400">秒</div>
+            </div>
+          </div>
         </div>
+
+        <!-- 即時匯率換算器 (HKD ⇄ TWD) -->
+        <div class="rounded-2xl bg-slate-900/65 border border-white/10 p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+              <span>💱</span>
+              <span>1 HKD ≈</span>
+              <input id="rate-input" type="number" step="0.01" min="0.1" value="4.15"
+                onchange="handleManualRateChange(this.value)"
+                class="w-16 px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/40 text-emerald-200 text-center font-bold focus:outline-none focus:border-emerald-400" />
+              <span>TWD</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="rate-status" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">載入中</span>
+              <button onclick="fetchLiveRate(true)" title="重新取得即時匯率" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition active:scale-90">
+                🔄
+              </button>
+            </div>
+          </div>
+          <!-- 雙向換算輸入框 -->
+          <div class="flex items-center gap-2">
+            <div class="flex-1 min-w-0">
+              <label class="block text-[10px] text-slate-400 mb-0.5">港幣 (HKD)</label>
+              <input id="conv-hkd" type="number" inputmode="decimal" placeholder="100" value="100"
+                oninput="convertCurrency('HKD')"
+                class="w-full px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-pink-400" />
+            </div>
+            <div class="pt-4 text-slate-400 font-bold">⇄</div>
+            <div class="flex-1 min-w-0">
+              <label class="block text-[10px] text-slate-400 mb-0.5">台幣 (TWD)</label>
+              <input id="conv-twd" type="number" inputmode="decimal" placeholder="415"
+                oninput="convertCurrency('TWD')"
+                class="w-full px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-sm font-bold text-emerald-300 focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 交通工具箱快速列 -->
+      <div class="mt-3.5 pt-3 border-t border-white/10 relative z-10">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-xs font-bold text-slate-400 shrink-0">🚇 工具箱：</span>
+          <a href="http://www.mtr.com.hk/ch/customer/jp/index.php" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-semibold transition">
+            🚇 港鐵行程指南
+          </a>
+          <a href="https://hktramways.com/tc/interactive-map/" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition">
+            🚋 叮叮車互動地圖
+          </a>
+          <a href="https://www.hongkongdisneyland.com/zh-hk/" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/30 text-purple-200 text-xs font-semibold transition">
+            🏰 香港迪士尼官網
+          </a>
+          <a href="http://kenki2515.pixnet.net/blog/post/349439908" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-semibold transition">
+            ⛰️ 太平山攻略
+          </a>
+        </div>
+      </div>
     </header>
 
-    <div id="sub-nav-itinerary" class="sub-nav-wrapper active">
-        <div class="sub-tabs-container">
-            <button class="sub-tab-btn active" data-tab="d1" onclick="showSubTab('d1', this)">3/5 (四)</button>
-            <button class="sub-tab-btn" data-tab="d2" onclick="showSubTab('d2', this)">3/6 (五)</button>
-            <button class="sub-tab-btn" data-tab="d3" onclick="showSubTab('d3', this)">3/7 (六)</button>
-            <button class="sub-tab-btn" data-tab="d4" onclick="showSubTab('d4', this)">3/8 (日)</button>
-            <button class="sub-tab-btn" data-tab="d5" onclick="showSubTab('d5', this)">3/9 (一)</button>
+    <!-- ==================== 桌面端分頁導覽列 ==================== -->
+    <nav class="hidden md:grid grid-cols-5 gap-2 glass-card rounded-2xl p-1.5 mb-5 sticky top-3 z-30">
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>📅</span> 每日行程
+      </button>
+      <button onclick="switchTab('todo')" data-tab="todo" class="tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>✅</span> 行前待辦
+      </button>
+      <button onclick="switchTab('packing')" data-tab="packing" class="tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>🧳</span> 行李清單
+      </button>
+      <button onclick="switchTab('shopping')" data-tab="shopping" class="tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>🛍️</span> 購物伴手禮
+      </button>
+      <button onclick="switchTab('accounting')" data-tab="accounting" class="tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>💰</span> 旅遊記帳
+      </button>
+    </nav>
+
+    <!-- ==================== 主要內容區 ==================== -->
+    <main id="main-content" class="space-y-4">
+
+      <!-- ==================== 分頁 1：每日行程 ==================== -->
+      <section id="tab-itinerary" class="tab-panel space-y-4">
+        <!-- 航班與住宿摘要摺疊卡 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button onclick="toggleFlightHotel()" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+            <div class="flex items-center gap-2 font-bold text-sm sm:text-base text-amber-300">
+              <span>✈️</span> 航班與住宿摘要
+            </div>
+            <span id="fh-chevron" class="text-slate-400 transition-transform duration-200">▼</span>
+          </button>
+          <div id="fh-content" class="px-4 pb-4 pt-1 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-slate-900/60 p-3 border border-white/5 space-y-1.5">
+              <div class="font-bold text-sky-300 flex items-center gap-1.5">🛫 國泰航空班機</div>
+              <div class="text-slate-200 safe-wrap"><span class="text-pink-400 font-semibold">去程 4/23 (五)</span>：CX431｜高雄 (KHH) 11:10 → 赤鱲角 (HKG) 12:50</div>
+              <div class="text-slate-200 safe-wrap"><span class="text-emerald-400 font-semibold">回程 4/27 (二)</span>：CX424｜赤鱲角 (HKG) 11:05 → 高雄 (KHH) 12:40</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/60 p-3 border border-white/5 space-y-1.5">
+              <div class="font-bold text-amber-300 flex items-center gap-1.5">🏨 精選住宿</div>
+              <div class="text-slate-200 safe-wrap"><span class="text-purple-300 font-semibold">4/23–4/25</span>：香港迪士尼好萊塢酒店</div>
+              <div class="text-slate-200 safe-wrap"><span class="text-cyan-300 font-semibold">4/25–4/27</span>：中環寶軒酒店（上環）</div>
+            </div>
+          </div>
         </div>
+
+        <!-- Day 1 ~ Day 5 + 備案切換列 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="day-tabs"></div>
+
+        <!-- 每日行程列表 -->
+        <div id="itinerary-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 分頁 2：行前待辦 ==================== -->
+      <section id="tab-todo" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">✅ 行前待辦清單</h2>
+            <span id="todo-progress-text" class="text-xs font-bold text-emerald-300">0 / 0 完成</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+            <div id="todo-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- 負責人篩選 -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-4" id="todo-filters">
+            <button onclick="setTodoFilter('ALL')" data-filter="ALL" class="todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">全部</button>
+            <button onclick="setTodoFilter('政')" data-filter="政" class="todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">👦 政</button>
+            <button onclick="setTodoFilter('芸')" data-filter="芸" class="todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">👧 芸</button>
+            <button onclick="setTodoFilter('未指派')" data-filter="未指派" class="todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">📌 未指派</button>
+          </div>
+
+          <!-- 新增待辦表單 -->
+          <form onsubmit="addTodo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 p-3 rounded-xl bg-slate-900/50 border border-white/5">
+            <input id="new-todo-title" type="text" required placeholder="新增待辦項目..." class="sm:col-span-4 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-400" />
+            <select id="new-todo-owner" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none">
+              <option value="未指派">未指派</option>
+              <option value="政">政</option>
+              <option value="芸">芸</option>
+            </select>
+            <input id="new-todo-cost" type="text" placeholder="預估費用 (選填)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <input id="new-todo-note" type="text" placeholder="備註 (選填)" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <button type="submit" class="sm:col-span-1 py-2 px-3 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm transition active:scale-95">＋</button>
+          </form>
+
+          <!-- 待辦列表 -->
+          <div id="todo-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 3：行李清單 ==================== -->
+      <section id="tab-packing" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-3">🧳 雙人行李清單</h2>
+
+          <!-- 雙人進度條 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-sky-500/20">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-sky-300">👦 政 的打包進度</span>
+                <span id="pack-cheng-text" class="text-slate-300">0 / 0</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="pack-cheng-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-pink-500/20">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-pink-300">👧 芸 的打包進度</span>
+                <span id="pack-yun-text" class="text-slate-300">0 / 0</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="pack-yun-bar" class="h-full bg-pink-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 新增行李表單 -->
+          <form onsubmit="addPacking(event)" class="flex flex-col sm:flex-row gap-2 mb-4 p-3 rounded-xl bg-slate-900/50 border border-white/5">
+            <input id="new-pack-name" type="text" required placeholder="新增行李項目 (例如：萬用轉接頭)..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <input id="new-pack-note" type="text" placeholder="備註 (選填)" class="sm:w-48 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition active:scale-95 shrink-0">新增</button>
+          </form>
+
+          <!-- 表頭 -->
+          <div class="grid grid-cols-12 gap-2 px-3 py-2 text-xs font-bold text-slate-400 border-b border-white/10">
+            <div class="col-span-6 sm:col-span-7">項目與備註</div>
+            <div class="col-span-2 text-center text-sky-300">政</div>
+            <div class="col-span-2 text-center text-pink-300">芸</div>
+            <div class="col-span-2 sm:col-span-1 text-right">操作</div>
+          </div>
+
+          <!-- 行李列表 -->
+          <div id="packing-list" class="divide-y divide-white/5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 4：購物伴手禮 ==================== -->
+      <section id="tab-shopping" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">🛍️ 購物與伴手禮清單</h2>
+            <span id="shop-progress-text" class="text-xs font-bold text-amber-300">0 / 0 已買</span>
+          </div>
+
+          <!-- 分類篩選 -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-4" id="shop-filters">
+            <button onclick="setShopFilter('ALL')" data-filter="ALL" class="shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0">全部</button>
+            <button onclick="setShopFilter('伴手禮')" data-filter="伴手禮" class="shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0">🎁 伴手禮</button>
+            <button onclick="setShopFilter('美食甜點')" data-filter="美食甜點" class="shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0">🍪 美食甜點</button>
+            <button onclick="setShopFilter('藥妝雜貨')" data-filter="藥妝雜貨" class="shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0">🧴 藥妝雜貨</button>
+            <button onclick="setShopFilter('迪士尼限定')" data-filter="迪士尼限定" class="shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0">🏰 迪士尼限定</button>
+          </div>
+
+          <!-- 新增購物表單 -->
+          <form onsubmit="addShopping(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 p-3 rounded-xl bg-slate-900/50 border border-white/5">
+            <input id="new-shop-name" type="text" required placeholder="商品名稱..." class="sm:col-span-4 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <select id="new-shop-cat" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none">
+              <option value="伴手禮">伴手禮</option>
+              <option value="美食甜點">美食甜點</option>
+              <option value="藥妝雜貨">藥妝雜貨</option>
+              <option value="迪士尼限定">迪士尼限定</option>
+            </select>
+            <input id="new-shop-buyer" type="text" placeholder="購買人/數量" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <input id="new-shop-note" type="text" placeholder="備註/地點" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <button type="submit" class="sm:col-span-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition active:scale-95">＋</button>
+          </form>
+
+          <!-- 購物清單列表 -->
+          <div id="shopping-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 5：旅遊記帳 ==================== -->
+      <section id="tab-accounting" class="tab-panel hidden space-y-4">
+        <!-- 總覽與分帳統計卡片 -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">💰 旅遊記帳與分帳</h2>
+            <button onclick="openChartModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-pink-500/25 transition active:scale-95">
+              📊 查看花費比例圖表
+            </button>
+          </div>
+
+          <!-- 總花費與雙方統計 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-amber-400/25">
+              <div class="text-xs text-slate-400 mb-1">總花費 (換算台幣)</div>
+              <div id="acc-total-twd" class="text-2xl font-black text-amber-300">NT$ 0</div>
+              <div id="acc-total-hkd" class="text-xs text-slate-400 mt-0.5">約 HK$ 0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-sky-400/25">
+              <div class="text-xs text-sky-300 font-semibold mb-1">👦 政 已付總計</div>
+              <div id="acc-cheng-twd" class="text-xl font-extrabold text-white">NT$ 0</div>
+              <div id="acc-cheng-hkd" class="text-xs text-slate-400 mt-0.5">HK$ 0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-pink-400/25">
+              <div class="text-xs text-pink-300 font-semibold mb-1">👧 芸 已付總計</div>
+              <div id="acc-yun-twd" class="text-xl font-extrabold text-white">NT$ 0</div>
+              <div id="acc-yun-hkd" class="text-xs text-slate-400 mt-0.5">HK$ 0</div>
+            </div>
+          </div>
+
+          <!-- 分帳差額試算 -->
+          <div id="acc-settlement" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs sm:text-sm text-emerald-200 font-semibold text-center">
+            目前雙方花費平衡，無需補差額 ✨
+          </div>
+        </div>
+
+        <!-- 新增支出表單 -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-200 mb-3">➕ 新增一筆支出</h3>
+          <form onsubmit="addExpense(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
+            <select id="exp-day" class="col-span-1 sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none">
+              <option value="行前">行前</option>
+              <option value="Day 1">Day 1 (4/23)</option>
+              <option value="Day 2">Day 2 (4/24)</option>
+              <option value="Day 3">Day 3 (4/25)</option>
+              <option value="Day 4">Day 4 (4/26)</option>
+              <option value="Day 5">Day 5 (4/27)</option>
+            </select>
+            <select id="exp-payer" class="col-span-1 sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none">
+              <option value="政">👦 政 付款</option>
+              <option value="芸">👧 芸 付款</option>
+            </select>
+            <select id="exp-cat" class="col-span-2 sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none">
+              <option value="餐飲">🍜 餐飲</option>
+              <option value="購物">🛍️ 購物</option>
+              <option value="交通">🚇 交通</option>
+              <option value="伴手禮">🎁 伴手禮</option>
+              <option value="門票住宿">🎟️ 門票住宿</option>
+            </select>
+            <input id="exp-title" type="text" required placeholder="項目名稱 (如：金華冰廳)" class="col-span-2 sm:col-span-6 px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-400" />
+            <select id="exp-currency" class="col-span-1 sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm font-bold text-amber-300 focus:outline-none">
+              <option value="HKD">HKD 港幣</option>
+              <option value="TWD">TWD 台幣</option>
+            </select>
+            <input id="exp-amount" type="number" step="0.01" min="0.01" inputmode="decimal" required placeholder="金額" class="col-span-1 sm:col-span-3 px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+            <input id="exp-note" type="text" placeholder="備註 (選填)" class="col-span-2 sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-sm text-white focus:outline-none" />
+            <button type="submit" class="col-span-2 sm:col-span-2 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition active:scale-95">
+              記一筆
+            </button>
+          </form>
+        </div>
+
+        <!-- 每日花費明細 -->
+        <div id="expense-list" class="space-y-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 手機端底部固定導覽列 ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-xl border-t border-white/10 px-2 py-1.5 pb-safe">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <span class="text-lg leading-none mb-0.5">📅</span>行程
+      </button>
+      <button onclick="switchTab('todo')" data-tab="todo" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <span class="text-lg leading-none mb-0.5">✅</span>待辦
+      </button>
+      <button onclick="switchTab('packing')" data-tab="packing" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <span class="text-lg leading-none mb-0.5">🧳</span>行李
+      </button>
+      <button onclick="switchTab('shopping')" data-tab="shopping" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <span class="text-lg leading-none mb-0.5">🛍️</span>購物
+      </button>
+      <button onclick="switchTab('accounting')" data-tab="accounting" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+        <span class="text-lg leading-none mb-0.5">💰</span>記帳
+      </button>
     </div>
+  </nav>
 
-    <div id="sub-nav-tools" class="sub-nav-wrapper">
-        <div class="sub-tabs-container" style="justify-content: center;">
-            <button class="sub-tab-btn active" onclick="showSubTab('shop', this)">必買清單</button>
-            <button class="sub-tab-btn" onclick="showSubTab('expenses', this)">記帳</button>
-            <button class="sub-tab-btn" onclick="showSubTab('packing', this)">行李清單</button>
-            <button class="sub-tab-btn" onclick="showSubTab('calc', this)">匯率換算</button>
-        </div>
+  <!-- ==================== 彈跳動畫圓餅圖 Modal ==================== -->
+  <div id="chart-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeChartModal()">
+    <div class="spring-modal glass-card rounded-3xl w-full max-w-md p-5 sm:p-6 border border-pink-500/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">📊 各類別花費比例</h3>
+        <button onclick="closeChartModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="chart-body" class="flex flex-col items-center"></div>
     </div>
+  </div>
 
-    <div id="view-itinerary" class="view-section active">
-        <div class="flight-widget">
-            <div>
-                <div class="flight-label">去程 (3/5)</div>
-                <div class="flight-val">BR190 <span class="term-tag">T1</span></div>
-                <div style="color:var(--text-muted); font-size:13px; font-weight:500;">16:30 TSA</div>
-            </div>
-            <div class="flight-icon">✈</div>
-            <div style="text-align:right;">
-                <div class="flight-label">回程 (3/9)</div>
-                <div class="flight-val">BR189 <span class="term-tag">T3</span></div>
-                <div style="color:var(--text-muted); font-size:13px; font-weight:500;">10:25 HND</div>
-            </div>
+  <!-- ==================== 雲端同步設定 Modal (JSONBin) ==================== -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSyncModal()">
+    <div class="spring-modal glass-card rounded-3xl w-full max-w-md p-5 sm:p-6 border border-sky-500/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">☁️ 雲端同步設定 (JSONBin)</h3>
+        <button onclick="closeSyncModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        預設所有資料均即時儲存於本機瀏覽器。若想與旅伴跨手機同步進度，可填入免費的 <span class="text-sky-300 font-semibold">JSONBin.io</span> Bin ID 與 Master/Access API Key；設定完成後，每次編輯都會在 10 秒後自動上傳。
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">JSONBin Bin ID</label>
+          <input id="sync-bin-id" type="text" placeholder="例如：65f1a2b3c4d5e6f7a8b9c0d1" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400" />
         </div>
-
-        <div class="slider-viewport" id="itinerary-slider-view">
-            <div class="slider-track" id="itinerary-track">
-                
-                <div id="d1" class="day-content">
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">20:20</div></div>
-                        <div class="card">
-                            <div class="card-title">羽田機場 (HND)</div>
-                            <div class="analysis-box">
-                                <span class="analysis-title">🇯🇵 入境通關指南</span>
-                                <ol>
-                                    <li><strong>檢疫</strong>：依指示前進。</li>
-                                    <li><strong>入國審查</strong>：出示護照與 VJW QR Code。</li>
-                                    <li><strong>提取行李</strong>：確認航班行李轉盤。</li>
-                                    <li><strong>稅關申報</strong>：掃描 VJW 申報 QR Code。</li>
-                                </ol>
-                            </div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge move">行</span>出關後依指標搭乘「京急線」往橫濱。</div>
-                            </div>
-                            <div class="action-row">
-                                <a href="https://vjw-lp.digital.go.jp/en/" target="_blank" class="nav-btn">🔗 Visit Japan Web</a>
-                                <a href="https://www.google.com/maps/search/?api=1&query=關內站" target="_blank" class="nav-btn">📍 導航至 關內站</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">22:00</div></div>
-                        <div class="card">
-                            <div class="card-title">橫濱關內 (Base)</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge stay">住</span>抵達朋友家安置行李。</div>
-                                <div class="info-row"><span class="badge eat">食</span>宵夜：伊勢佐木町「一蘭」或「三田製麵所」。</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="d2" class="day-content">
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:00</div></div>
-                        <div class="card">
-                            <div class="card-title">橫須賀軍港之旅</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge move">行</span>搭乘京急線至「橫須賀中央站」或 JR 至「橫須賀站」。</div>
-                                <div class="info-row"><span class="badge play">樂</span>三笠公園參觀世界三大紀念艦「三笠號」。</div>
-                            </div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=三笠公園" target="_blank" class="nav-btn">📍 導航 三笠公園</a>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">13:00</div></div>
-                        <div class="card">
-                            <div class="card-title">海軍咖哩 & 溝板通</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge eat">食</span>品嚐道地「橫須賀海軍咖哩」或「海軍漢堡」。</div>
-                                <div class="info-row"><span class="badge play">樂</span>漫步 Dobuita Street，感受濃厚美式風情，選購 Sukajan 刺繡外套。</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">16:00</div></div>
-                        <div class="card">
-                            <div class="card-title">橫濱站前大採購</div>
-                            <div class="info-grid">
-                                <div class="info-row">
-                                    <span class="badge shop">買</span>
-                                    <span class="info-text"><strong>Bic Camera</strong>：橫濱站西口店，採購電器 3C。</span>
-                                </div>
-                                <div class="info-row">
-                                    <span class="badge shop">買</span>
-                                    <span class="info-text"><strong>無印良品</strong>：相鐵 JOINUS 或 NEWoMan 橫濱店。</span>
-                                </div>
-                                <div class="info-row">
-                                    <span class="badge shop">買</span>
-                                    <span class="info-text"><strong>藥妝店</strong>：松本清、SunDrug 補貨。</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">18:30</div></div>
-                        <div class="card">
-                            <div class="card-title">返回住所 (備戰)</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge move">行</span>帶著戰利品返回橫濱關內住所。</div>
-                                <div class="info-row"><span class="badge eat">食</span>沿途採買晚餐與應援酒水。</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">19:00</div></div>
-                        <div class="card game-card">
-                            <div class="game-header">Pool C • Game 1 (Online Streaming)</div>
-                            <div class="card-title" style="color:var(--text-main);">🇹🇼 TPE vs 🇯🇵 JPN</div>
-                            <div class="analysis-box">
-                                <span class="analysis-title">📺 住所線上應援</span>
-                                <span class="analysis-text">雖然未進場，但在住所舒適地觀看直播，不用人擠人，更能專注於每一個精彩好球！</span>
-                            </div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge wear">衣</span>換上舒適居家服，披上中華隊毛巾！</div>
-                                <div class="info-row"><span class="badge eat">食</span>享用剛買好的豐盛晚餐與飲料。</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="d3" class="day-content">
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:00</div></div>
-                        <div class="card">
-                            <div class="card-title">早晨移動</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge move">行</span>午場比賽需早起。建議 10:00 前抵達水道橋。</div>
-                                <div class="info-row"><span class="badge eat">食</span>早餐：便利商店飯糰。</div>
-                            </div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=東京巨蛋" target="_blank" class="nav-btn">📍 導航 東京巨蛋</a>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">12:00</div></div>
-                        <div class="card game-card">
-                            <div class="game-header">Pool C • Game 2</div>
-                            <div class="card-title" style="color:var(--text-main);">🇨🇿 CZE vs 🇹🇼 TPE</div>
-                            <div class="analysis-box">
-                                <span class="analysis-title">⚾ 戰情短評</span>
-                                <span class="analysis-text">斜槓鬥士 vs 職業菁英。捷克隊以「平日上班、假日打球」的熱血故事聞名，球風穩健且鬥志高昂。中華隊需穩紮穩打，避免被爆冷，這是搶下晉級門票的必勝之戰。</span>
-                            </div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge wear">衣</span>巨蛋內有空調，建議洋蔥式穿搭。</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">16:30</div></div>
-                        <div class="card">
-                            <div class="card-title">丸七 深川不動店 & 橫濱逛街</div>
-                            <div class="info-grid">
-                                <div class="info-row">
-                                    <span class="badge eat">食</span>
-                                    <span class="info-text">賽後前往門前仲町，品嚐超厚切夢幻炸豬排「とんかつ丸七 深川不動店」！</span>
-                                </div>
-                                <div class="info-row">
-                                    <span class="badge shop">買</span>
-                                    <span class="info-text">飽餐一頓後，搭車返回橫濱站周邊商圈，享受悠閒的逛街採購時光。</span>
-                                </div>
-                            </div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=とんかつ丸七+深川不動店" target="_blank" class="nav-btn">📍 導航 丸七 豬排</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="d4" class="day-content">
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">08:30</div></div>
-                        <div class="card">
-                            <div class="card-title">淺草寺參拜</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge play">樂</span>早起前往淺草雷門，避開人潮，參拜觀音祈求中華隊必勝。</div>
-                                <div class="info-row"><span class="badge move">行</span>參拜後搭乘銀座線/丸之內線前往東京巨蛋。</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">12:00</div></div>
-                        <div class="card game-card">
-                            <div class="game-header">Pool C • Game 3</div>
-                            <div class="card-title" style="color:var(--text-main);">🇰🇷 KOR vs 🇹🇼 TPE</div>
-                            <div class="analysis-box">
-                                <span class="analysis-title">⚾ 戰情短評</span>
-                                <span class="analysis-text">宿命對決！攸關分組晉級的最關鍵戰役。氣氛將比日韓戰更為緊繃，請準備好最強火力！</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">18:00</div></div>
-                        <div class="card">
-                            <div class="card-title">ALEGRIA 慶功宴</div>
-                            <div class="info-grid">
-                                <div class="info-row">
-                                    <span class="badge eat">食</span>
-                                    <span class="info-text">賽後移動回橫濱，於 <strong>ALEGRIA Yokohama (橫濱店)</strong> 享用 20 種巴西烤肉吃到飽與啤酒，大口吃肉慶祝勝利！</span>
-                                </div>
-                                <div class="info-row"><span class="badge play">樂</span>位於橫濱站西口，交通便利。</div>
-                            </div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=ALEGRIA+Yokohama" target="_blank" class="nav-btn">📍 導航 ALEGRIA 橫濱</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="d5" class="day-content">
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">07:00</div></div>
-                        <div class="card">
-                            <div class="card-title">前往羽田機場</div>
-                            <div class="analysis-box">
-                                <span class="analysis-title">✈️ 出境離日流程</span>
-                                <ol>
-                                    <li><strong>報到</strong>: 3F 出發大廳。</li>
-                                    <li><strong>安檢</strong>: 取出筆電液體。</li>
-                                    <li><strong>出境</strong>: 使用 Face Express 或人工。</li>
-                                </ol>
-                            </div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge move">行</span>上班日電車擁擠，務必 07:00 出發。</div>
-                                <div class="info-row"><span class="badge stay">住</span>整理行李，感謝朋友招待。</div>
-                            </div>
-                            <a href="https://www.keikyu.co.jp/" target="_blank" class="nav-btn">📍 時刻表 (日文官網)</a>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:25</div></div>
-                        <div class="card">
-                            <div class="card-title">BR189 返台</div>
-                            <div class="info-grid">
-                                <div class="info-row"><span class="badge shop">買</span>最後衝刺：機場免稅店。</div>
-                                <div class="info-row"><span class="badge move">家</span>預計 13:25 抵達台北松山。</div>
-                            </div>
-                            <a href="https://www.google.com/maps/search/?api=1&query=羽田空港" target="_blank" class="nav-btn">📍 導航 羽田機場</a>
-                        </div>
-                    </div>
-                </div>
-            </div> </div> </div>
-
-    <div id="view-tools" class="view-section">
-        
-        <div id="shop" class="day-content active">
-            <div class="card" style="margin-left:0;">
-                <div class="card-title" style="position:relative;">
-                    必買清單 🛍️
-                    <button class="add-btn" onclick="addCategory()">+ 新增類別</button>
-                </div>
-                <div id="shopping-container" style="margin-top:15px;">
-                    </div>
-            </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">X-Master-Key / API Key</label>
+          <input id="sync-api-key" type="password" placeholder="貼上你的 JSONBin API Key" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400" />
         </div>
-
-        <div id="expenses" class="day-content">
-            <div class="card" style="margin-left:0;">
-                <div class="card-title" style="position:relative;">
-                    記帳本 💰
-                    <span id="expense-grand-total" class="expense-grand-total">Total: ¥0 | $0</span>
-                    <button class="chart-btn" onclick="openChart()">📊 統計分析</button>
-                </div>
-                <div id="expense-container" style="margin-top:15px;">
-                    </div>
-            </div>
-        </div>
-
-        <div id="packing" class="day-content">
-            <div class="card" style="margin-left:0;">
-                <div class="card-title" style="position:relative;">
-                    行李清單 🧳
-                    <button class="add-btn" onclick="addPackingItem()">+ 新增</button>
-                </div>
-                <div style="margin-top:10px;">
-                    <table class="packing-table">
-                        <thead>
-                            <tr style="color:var(--text-muted); font-size:11px; border-bottom:2px solid rgba(125,138,147,0.2);">
-                                <th style="width:30px; text-align:center;">✓</th>
-                                <th style="text-align:left; padding-left:5px;">項目</th>
-                                <th style="width:40px; text-align:center;">數量</th>
-                                <th style="width:30px;"></th>
-                            </tr>
-                        </thead>
-                        <tbody id="packing-table-body">
-                            </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div id="calc" class="day-content">
-            <div class="card" style="margin-left:0;">
-                <div class="card-title" style="position:relative;">
-                    匯率換算 💱
-                    <button class="reset-btn" onclick="resetCalc()">↺ 重設</button>
-                </div>
-                <div class="analysis-box" style="margin-bottom:20px;">
-                    <span class="analysis-text">匯率來源：<strong>台灣銀行 (現金賣出)</strong><br>資料直接抓取自台銀官方牌告，不經交叉換算，最符合旅遊現鈔兌換需求。</span>
-                </div>
-                <div class="calc-container">
-                    <div class="calc-row">
-                        <span class="calc-label">JPY 日幣</span>
-                        <div class="calc-input-wrapper">
-                            <span class="currency-flag">🇯🇵</span>
-                            <input type="number" id="input-jpy" class="calc-input" placeholder="0">
-                        </div>
-                    </div>
-                    <div style="text-align:center; color:var(--m-blue); font-size:20px;">⇅</div>
-                    <div class="calc-row">
-                        <span class="calc-label">TWD 台幣</span>
-                        <div class="calc-input-wrapper">
-                            <span class="currency-flag">🇹🇼</span>
-                            <input type="number" id="input-twd" class="calc-input" placeholder="0">
-                        </div>
-                    </div>
-                    <div class="rate-display">目前匯率: 1 JPY ≈ <span id="rate-val">...</span> TWD</div>
-                    <div id="rate-source" class="rate-source">資料來源: 載入中...</div>
-                </div>
-            </div>
-        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="saveSyncConfig()" class="col-span-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">儲存設定</button>
+        <button onclick="syncUploadNow()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-emerald-300 font-bold text-xs transition">⬆️ 立即上傳覆蓋雲端</button>
+        <button onclick="syncDownloadNow()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-amber-300 font-bold text-xs transition">⬇️ 從雲端下載同步</button>
+      </div>
+      <div id="sync-last-status" class="text-[11px] text-slate-400 text-center">尚未設定雲端同步</div>
     </div>
+  </div>
 
-    <div id="view-wbc" class="view-section">
-        <div style="padding: 10px 20px 20px;">
-            <div class="card" style="margin-left:0; margin-top:20px;">
-                <div class="card-title">
-                    Pool C (Tokyo)
-                    <span class="pool-teams">🇹🇼 台灣・🇯🇵 日本・🇰🇷 韓國・🇦🇺 澳洲・🇨🇿 捷克</span>
+  <!-- ==================== 應用程式邏輯 ==================== -->
+  <script>
+    // ==================== 1. 靜態行程資料 (完整 5 天 + 備案) ====================
+    const ITINERARY_DATA = [
+      {
+        id: 'day1',
+        label: 'Day 1',
+        date: '04/23 (五)',
+        title: '抵達與迪士尼初體驗',
+        items: [
+          { time: '11:10–12:50', cat: '航班', title: '高雄 (KHH) → 赤鱲角 (HKG)｜國泰 CX431', desc: '準時起飛前往香港，開啟 5 天 4 夜之旅！', map: '香港國際機場' },
+          { time: '12:50', cat: '交通', title: '抵達赤鱲角機場、入境領行李', desc: '辦理入境手續、領取行李並確認網路/八達通。', map: '香港國際機場' },
+          { time: '13:00', cat: '交通', title: '機場搭的士／接駁前往迪士尼', desc: '從機場搭乘綠色/紅色計程車前往迪士尼度假區最省時便利。', map: '香港迪士尼樂園度假區' },
+          { time: '14:00', cat: '景點', title: '抵達迪士尼度假區', desc: '感受濃厚的迪士尼度假氛圍。', map: '香港迪士尼樂園度假區' },
+          { time: '15:00', cat: '住宿', title: '香港迪士尼好萊塢酒店', desc: '寄放行李或辦理入住手續，稍作整裝。', map: '香港迪士尼好萊塢酒店' },
+          { time: '16:00', cat: '景點', title: '香港迪士尼樂園', desc: '入園遊玩至夜間煙火，先搶先體驗魔雪奇緣世界與熱門設施！', map: '香港迪士尼樂園' }
+        ]
+      },
+      {
+        id: 'day2',
+        label: 'Day 2',
+        date: '04/24 (六)',
+        title: '香港迪士尼全日暢玩',
+        items: [
+          { time: '09:00', cat: '景點', title: '香港迪士尼樂園（開園入園）', desc: '全日暢玩各大主題園區，建議一早先衝熱門排隊設施。', map: '香港迪士尼樂園' },
+          { time: '12:00', cat: '美食', title: '園區午餐與休息', desc: '於園區內餐廳享用午餐並補充體力。', map: '香港迪士尼樂園' },
+          { time: '15:00', cat: '景點', title: '日間遊行／熱門設施體驗', desc: '欣賞精彩日間花車遊行、與迪士尼朋友合照。', map: '香港迪士尼樂園' },
+          { time: '18:00', cat: '購物', title: '園區晚餐與購物', desc: '美國小鎮大街採買迪士尼限定紀念品與晚餐。', map: '香港迪士尼樂園 美國小鎮大街' },
+          { time: '20:00', cat: '景點', title: '「迪士尼星夢光影之旅」夜間煙火匯演', desc: '絕美城堡光雕投影與煙火秀，建議提早卡位！', map: '香港迪士尼樂園 奇妙夢想城堡' },
+          { time: '21:00', cat: '住宿', title: '返回香港迪士尼好萊塢酒店休息', desc: '搭免費穿梭巴士回飯店好好休息。', map: '香港迪士尼好萊塢酒店' }
+        ]
+      },
+      {
+        id: 'day3',
+        label: 'Day 3',
+        date: '04/25 (日)',
+        title: '上環→九龍順向美食採買→團長家',
+        items: [
+          { time: '07:00', cat: '住宿', title: '起床整理行李、準備退房', desc: '檢查護照與隨身物品。', map: '香港迪士尼好萊塢酒店' },
+          { time: '08:00', cat: '交通', title: '迪士尼好萊塢酒店退房，搭港鐵往香港站／上環', desc: '迪士尼線 → 欣澳轉東涌線 → 香港站/上環。', map: '港鐵上環站' },
+          { time: '09:00', cat: '住宿', title: '抵達「中環寶軒酒店」（上環）寄放行李', desc: '先至飯店寄放大型行李，輕鬆出發跑行程。', map: '中環寶軒酒店 香港' },
+          { time: '10:00', cat: '購物', title: '永吉街檸檬王（甘草檸檬）', hours: '10:00–18:00', desc: '上環必買超人氣甘草檸檬，趁一開門先買免排長隊！', map: '永吉街檸檬王 香港' },
+          { time: '11:00', cat: '交通', title: '搭港鐵過海往九龍（先至最北端「深水埗」）', desc: '由北至南順向玩，完全不走回頭路。', map: '港鐵深水埗站' },
+          { time: '12:00', cat: '美食', title: '深水埗美食三連發：公和荳品廠 / 合益泰小食 / 坤記糕品', hours: '公和 07:00–21:00｜合益泰 06:30–20:00｜坤記 08:00–20:30', desc: '米其林推薦豆花煎釀豆腐、滑嫩腸粉、傳統缽仔糕一次滿足！', map: '公和荳品廠 深水埗' },
+          { time: '13:00', cat: '美食', title: '太子「金華冰廳」午餐', hours: '06:30–23:00', desc: '搭港鐵南下至太子，必吃香港第一名菠蘿油與港式奶茶。', map: '金華冰廳 太子' },
+          { time: '14:00', cat: '購物', title: '旺角「奇趣餅家」', hours: '08:00–20:00', desc: '步行或搭港鐵南下旺角，買經典雞仔餅、紅豆燒餅與光酥餅。', map: '奇趣餅家 旺角' },
+          { time: '15:00', cat: '交通', title: '搭港鐵南下至尖沙咀', desc: '由北至南順向不折返，前往尖沙咀逛街採買。', map: '港鐵尖沙咀站' },
+          { time: '16:00', cat: '美食', title: '尖沙咀「1881 Heritage」&「媽咪雞蛋仔」', hours: '媽咪雞蛋仔 11:00–23:00', desc: '拍歐風古蹟建築，品嚐外脆內軟的米其林推薦雞蛋仔。', map: '1881 Heritage 尖沙咀' },
+          { time: '17:00', cat: '購物', title: '尖沙咀「曲奇四重奏」採買伴手禮', hours: '11:00–21:00', desc: '必買招牌蝴蝶酥與各式手工曲奇。', map: '曲奇四重奏 尖沙咀' },
+          { time: '18:00', cat: '交通', title: '出發前往「團長家」', desc: '帶著伴手禮前往團長家聚會。', map: '香港' },
+          { time: '19:00–20:00', cat: '美食', title: '團長家（晚餐聚會）', desc: '溫馨晚餐聚會時光！', map: '香港' },
+          { time: '21:00', cat: '住宿', title: '返回「中環寶軒酒店」辦理入住與休息', desc: '領取行李正式入住，整理今日戰利品。', map: '中環寶軒酒店 香港' }
+        ]
+      },
+      {
+        id: 'day4',
+        label: 'Day 4',
+        date: '04/26 (一)',
+        title: '經典茶餐廳、中環灣仔、太平山與維港夜景',
+        items: [
+          { time: '08:00', cat: '美食', title: '佐敦「澳洲牛奶公司」早餐', hours: '07:30–10:30', desc: '體驗超快節奏港式茶餐廳！必點炒蛋多士、蛋白燉鮮奶。', map: '澳洲牛奶公司 佐敦' },
+          { time: '09:00', cat: '交通', title: '搭港鐵荃灣線過海返回中環', desc: '佐敦站直達中環站，展開港島經典散步。', map: '港鐵中環站' },
+          { time: '10:00', cat: '景點', title: '中環「嘉咸街壁畫」拍照', desc: '香港最經典的彩色老房子壁畫打卡點。', map: '嘉咸街壁畫 中環' },
+          { time: '11:00', cat: '購物', title: '中環「Mr Simms Olde Sweet Shoppe (Central)」', desc: '復古英倫風糖果店，挑選特色糖果與伴手禮。', map: 'Mr Simms Olde Sweet Shoppe Central Hong Kong' },
+          { time: '12:00', cat: '美食', title: '中環／灣仔午餐與休息', desc: '享用道地港式燒臘或茶餐廳午餐。', map: '香港中環' },
+          { time: '13:00', cat: '交通', title: '搭叮叮車／港鐵前往灣仔', desc: '建議中環午餐後搭乘雙層叮叮車，悠閒欣賞港島街景。', map: '香港灣仔' },
+          { time: '14:00', cat: '景點', title: '「灣仔 利東街 發亮地球」逛街拍照', desc: '歐式林蔭大道與特色裝置藝術拍照打卡。', map: '利東街 灣仔' },
+          { time: '15:00', cat: '交通', title: '前往山頂纜車總站上「太平山」', desc: '由灣仔搭叮叮車或港鐵至金鐘/中環，步行至山頂纜車總站。', map: '山頂纜車總站 中環' },
+          { time: '16:00', cat: '景點', title: '「香港杜莎夫人蠟像館」參觀', desc: '與國際巨星、港星蠟像近距離互動合照。', map: '香港杜莎夫人蠟像館' },
+          { time: '17:00', cat: '景點', title: '太平山凌霄閣／盧吉道賞黃昏與夜景', desc: '一次收藏維多利亞港的日落金光與百萬霓虹夜景。', map: '太平山凌霄閣' },
+          { time: '18:00', cat: '交通', title: '下山前往中環碼頭，搭「天星小輪 中環 → 尖沙咀」', desc: '搭乘百年歷史天星小輪橫渡維多利亞港。', map: '中環天星碼頭' },
+          { time: '19:00', cat: '景點', title: '尖沙咀「維多利亞港」夜景與「前九廣鐵路鐘樓」', desc: '在星光大道與鐘樓旁欣賞對岸港島璀璨天際線。', map: '前九廣鐵路鐘樓 尖沙咀' },
+          { time: '20:00', cat: '交通', title: '搭「天星小輪 尖沙咀 → 中環」返回中環寶軒酒店', desc: '完美結束港島與維港經典一日遊。', map: '尖沙咀天星碼頭' }
+        ]
+      },
+      {
+        id: 'day5',
+        label: 'Day 5',
+        date: '04/27 (二)',
+        title: '滿載返程',
+        items: [
+          { time: '07:00', cat: '交通', title: '中環寶軒酒店出發 → 香港站搭 07:30 機場快線', desc: '步行或搭的士至香港站，轉乘 07:30 機場快線直達機場。', map: '機場快線香港站' },
+          { time: '07:55', cat: '交通', title: '抵達機場站', desc: '距離 11:05 班機約 3 小時，充裕時間辦理登機、退稅與逛免稅店。', map: '香港國際機場' },
+          { time: '11:05–12:40', cat: '航班', title: '赤鱲角 (HKG) → 高雄 (KHH)｜國泰 CX424', desc: '帶著滿滿戰利品與美好回憶平安返抵高雄！', map: '高雄國際機場' }
+        ]
+      },
+      {
+        id: 'backup',
+        label: '備案與提醒',
+        date: '彈性安排',
+        title: '備案景點與重要提醒',
+        items: [
+          { time: '備案 1', cat: '景點', title: '怪獸大廈（海山樓）', desc: '可於 4/26 下午視時間前往鰂魚涌，感受香港密集住宅建築奇觀。', map: '怪獸大廈 鰂魚涌' },
+          { time: '備案 2', cat: '景點', title: '彩虹邨', desc: '可於 4/25 下午視體力加排，經典彩色籃球場打卡點。', map: '彩虹邨 香港' },
+          { time: '備案 3', cat: '景點', title: '西貢 摩西分海（橋咀洲）', desc: '路程較遠且需配合潮汐時間，建議另行評估體力與行程空檔。', map: '西貢 橋咀洲' },
+          { time: '⚠️ 提醒', cat: '提醒', title: '羅福記已歇業', desc: '原規劃之羅福記已歇業，建議改選其他港式美食或伴手禮替代。', map: '香港中環' }
+        ]
+      }
+    ];
+
+    // 預設待辦資料
+    const DEFAULT_TODOS = [
+      { id: 't1', title: '住宿 (4/23~4/25)', done: true, owner: '芸', cost: '', note: '香港迪士尼好萊塢酒店' },
+      { id: 't2', title: '住宿 (4/25~4/27)', done: true, owner: '芸', cost: '', note: '中環寶軒酒店' },
+      { id: 't3', title: '機票', done: true, owner: '政', cost: '', note: '國泰航空 CX431 / CX424' },
+      { id: 't4', title: 'SIM卡', done: false, owner: '未指派', cost: '', note: '香港 5 日網卡 / eSIM' },
+      { id: 't5', title: '保險', done: false, owner: '未指派', cost: '', note: '旅平險 + 不便險' },
+      { id: 't6', title: '港簽', done: false, owner: '未指派', cost: '', note: '台灣居民預辦入境登記（記得列印紙本）' },
+      { id: 't7', title: '太平山纜車套票', done: false, owner: '未指派', cost: 'NT$588', note: '確認含凌霄閣/蠟像館方案' },
+      { id: 't8', title: '迪士尼門票', done: false, owner: '未指派', cost: 'NT$3,744', note: '雙日門票或單日券確認' },
+      { id: 't9', title: '八達通', done: false, owner: '未指派', cost: '', note: 'iPhone Apple Pay 旅客版或實體卡' },
+      { id: 't10', title: '機場快線', done: false, owner: '未指派', cost: '', note: '香港站 ⇄ 機場站車票' }
+    ];
+
+    // 預設行李資料
+    const DEFAULT_PACKING = [
+      { id: 'p1', name: '護照', note: '確認效期 6 個月以上', cheng: false, yun: false },
+      { id: 'p2', name: '照片+護照影本', note: '備用證件防遺失', cheng: false, yun: false },
+      { id: 'p3', name: '電子機票', note: '手機存檔 + 備份', cheng: false, yun: false },
+      { id: 'p4', name: '港簽', note: '台灣居民預辦入境登記紙本', cheng: false, yun: false },
+      { id: 'p5', name: '住宿券', note: '迪士尼好萊塢 & 中環寶軒', cheng: false, yun: false },
+      { id: 'p6', name: '港幣', note: '現金（茶餐廳/小吃備用）', cheng: false, yun: false },
+      { id: 'p7', name: '台幣', note: '回程交通與機場花費', cheng: false, yun: false },
+      { id: 'p8', name: '盥洗用具', note: '香港飯店不免費提供一次性備品', cheng: false, yun: false },
+      { id: 'p9', name: '衣物', note: '4月香港微熱偶陣雨，帶薄外套', cheng: false, yun: false },
+      { id: 'p10', name: '充電器', note: '香港為英規三孔，需帶轉接頭', cheng: false, yun: false },
+      { id: 'p11', name: '行動電源', note: '必須隨身手提上機', cheng: false, yun: false },
+      { id: 'p12', name: '手機', note: '確認漫遊或 eSIM 設定', cheng: false, yun: false }
+    ];
+
+    // 預設購物資料
+    const DEFAULT_SHOPPING = [
+      { id: 's1', name: '永吉街檸檬王（甘草檸檬）', cat: '伴手禮', buyer: '共用 / 多包', note: '上環永吉街 10:00–18:00', done: false, map: '永吉街檸檬王 香港' },
+      { id: 's2', name: '奇趣餅家（雞仔餅 / 紅豆燒餅）', cat: '美食甜點', buyer: '共用', note: '旺角花園街 08:00–20:00', done: false, map: '奇趣餅家 旺角' },
+      { id: 's3', name: '曲奇四重奏（蝴蝶酥 / 曲奇）', cat: '伴手禮', buyer: '共用', note: '尖沙咀門市 11:00–21:00', done: false, map: '曲奇四重奏 尖沙咀' },
+      { id: 's4', name: 'Mr Simms Olde Sweet Shoppe 糖果', cat: '美食甜點', buyer: '自選', note: '中環復古英倫糖果店', done: false, map: 'Mr Simms Olde Sweet Shoppe Central Hong Kong' },
+      { id: 's5', name: '香港迪士尼園區限定紀念品', cat: '迪士尼限定', buyer: '自選', note: '達菲與好友 / 魔雪奇緣限定', done: false, map: '香港迪士尼樂園' },
+      { id: 's6', name: '港式藥油 / 伴手禮（黃道益、無比滴等）', cat: '藥妝雜貨', buyer: '自選', note: '萬寧 / 屈臣氏 / 龍城採買', done: false, map: '香港萬寧' }
+    ];
+
+    // ==================== 2. 狀態管理與 LocalStorage ====================
+    const STORAGE_KEY = 'hk_trip_2027_state_v1';
+    const SYNC_CONFIG_KEY = 'hk_trip_2027_sync_cfg';
+
+    let appState = {
+      rate: 4.15,
+      todos: JSON.parse(JSON.stringify(DEFAULT_TODOS)),
+      packing: JSON.parse(JSON.stringify(DEFAULT_PACKING)),
+      shopping: JSON.parse(JSON.stringify(DEFAULT_SHOPPING)),
+      expenses: []
+    };
+
+    let currentTab = 'itinerary';
+    let currentDay = 'day1';
+    let todoFilter = 'ALL';
+    let shopFilter = 'ALL';
+    let flightHotelOpen = true;
+
+    // 雲端同步倒數計時器
+    let autoSyncTimer = null;
+    let autoSyncSeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            rate: parsed.rate || 4.15,
+            todos: Array.isArray(parsed.todos) ? parsed.todos : DEFAULT_TODOS,
+            packing: Array.isArray(parsed.packing) ? parsed.packing : DEFAULT_PACKING,
+            shopping: Array.isArray(parsed.shopping) ? parsed.shopping : DEFAULT_SHOPPING,
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          };
+        }
+      } catch (e) {
+        console.error('讀取本機資料失敗', e);
+      }
+    }
+
+    function saveState(triggerCloudSync = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('儲存本機資料失敗', e);
+      }
+      if (triggerCloudSync) {
+        scheduleAutoSync();
+      }
+    }
+
+    // ==================== 3. Toast 通知工具 ====================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-800/95 border-sky-400/50 text-sky-100',
+        success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-400/60 text-rose-100'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md text-center transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // ==================== 4. 倒數計時器 ====================
+    function updateCountdown() {
+      const target = new Date('2027-04-23T11:10:00+08:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '0';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // ==================== 5. 匯率 API 與雙向換算 ====================
+    async function fetchLiveRate(showMsg = false) {
+      const statusEl = document.getElementById('rate-status');
+      statusEl.textContent = '更新中...';
+      statusEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300';
+
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/HKD');
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        if (data && data.rates && data.rates.TWD) {
+          appState.rate = Number(data.rates.TWD.toFixed(3));
+          document.getElementById('rate-input').value = appState.rate;
+          statusEl.textContent = '即時匯率';
+          statusEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          saveState(false);
+          convertCurrency('HKD');
+          renderAccounting();
+          if (showMsg) showToast(`已更新即時匯率：1 HKD ≈ ${appState.rate} TWD`, 'success');
+          return;
+        }
+        throw new Error('Invalid Data');
+      } catch (err) {
+        document.getElementById('rate-input').value = appState.rate;
+        statusEl.textContent = '離線快取';
+        statusEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        convertCurrency('HKD');
+        if (showMsg) showToast('無法連線取得即時匯率，已使用離線快取匯率', 'info');
+      }
+    }
+
+    function handleManualRateChange(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        appState.rate = num;
+        const statusEl = document.getElementById('rate-status');
+        statusEl.textContent = '手動匯率';
+        statusEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30';
+        saveState(false);
+        convertCurrency('HKD');
+        renderAccounting();
+      }
+    }
+
+    function convertCurrency(from) {
+      const hkdInput = document.getElementById('conv-hkd');
+      const twdInput = document.getElementById('conv-twd');
+      const rate = appState.rate || 4.15;
+
+      if (from === 'HKD') {
+        const val = parseFloat(hkdInput.value);
+        twdInput.value = isNaN(val) ? '' : (val * rate).toFixed(1);
+      } else {
+        const val = parseFloat(twdInput.value);
+        hkdInput.value = isNaN(val) ? '' : (val / rate).toFixed(1);
+      }
+    }
+
+    // ==================== 6. 分頁切換 ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // 更新桌面分頁樣式
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg shadow-pink-500/25'
+          : 'tab-btn py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-white/5';
+      });
+
+      // 更新手機底部導覽樣式
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition bg-pink-500/20 text-pink-300'
+          : 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-400';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 7. 每日行程渲染 ====================
+    function toggleFlightHotel() {
+      flightHotelOpen = !flightHotelOpen;
+      document.getElementById('fh-content').classList.toggle('hidden', !flightHotelOpen);
+      document.getElementById('fh-chevron').style.transform = flightHotelOpen ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function getCatBadge(cat) {
+      const map = {
+        '航班': { icon: '✈️', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/30' },
+        '交通': { icon: '🚇', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30' },
+        '住宿': { icon: '🏨', cls: 'bg-purple-500/20 text-purple-300 border-purple-400/30' },
+        '景點': { icon: '📸', cls: 'bg-pink-500/20 text-pink-300 border-pink-400/30' },
+        '美食': { icon: '🍜', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/30' },
+        '購物': { icon: '🛍️', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' },
+        '提醒': { icon: '⚠️', cls: 'bg-rose-500/20 text-rose-300 border-rose-400/40' }
+      };
+      return map[cat] || { icon: '📍', cls: 'bg-slate-700 text-slate-200 border-slate-500/30' };
+    }
+
+    function renderItinerary() {
+      // 渲染 Day 標籤
+      const tabsEl = document.getElementById('day-tabs');
+      tabsEl.innerHTML = ITINERARY_DATA.map(d => {
+        const active = d.id === currentDay;
+        return `
+          <button onclick="selectDay('${d.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition border ${
+            active
+              ? 'bg-gradient-to-r from-pink-500 to-amber-500 text-white border-transparent shadow-lg shadow-pink-500/25'
+              : 'glass-card text-slate-300 border-white/10 hover:bg-white/10'
+          }">
+            <div>${d.label}</div>
+            <div class="text-[10px] opacity-85 font-medium">${d.date}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 渲染當日行程卡片
+      const dayObj = ITINERARY_DATA.find(d => d.id === currentDay) || ITINERARY_DATA[0];
+      const listEl = document.getElementById('itinerary-list');
+
+      let html = `
+        <div class="px-1 py-1 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-white safe-wrap">
+            <span class="text-amber-300">${dayObj.label}</span>｜${dayObj.title}
+          </h2>
+        </div>
+      `;
+
+      html += dayObj.items.map(item => {
+        const badge = getCatBadge(item.cat);
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}`;
+        const isWarn = item.cat === '提醒';
+        return `
+          <div class="glass-card rounded-2xl p-4 transition hover:border-white/20 ${isWarn ? 'border-rose-500/40 bg-rose-950/30' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900/90 border border-white/10 text-xs font-extrabold text-amber-300">
+                    ${item.time}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-lg border text-[11px] font-bold ${badge.cls}">
+                    ${badge.icon} ${item.cat}
+                  </span>
+                  ${item.hours ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-[11px] font-medium text-emerald-200 safe-wrap">🕒 ${item.hours}</span>` : ''}
                 </div>
-                <div class="wbc-table-container">
-                    <table class="wbc-table">
-                        <thead>
-                            <tr><th>Date</th><th>Matchup & Key Point</th><th>Time</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>3/5</td><td><span class="team-name">🇦🇺 AUS vs 🇹🇼 TPE</span><span class="point-text">首戰即決戰！澳洲近年長打實力大增，且擁有多位美職體系新秀。中華隊需靠靈活調度與戰術搶下開門紅。</span></td><td>12:00</td></tr>
-                            <tr><td>3/5</td><td><span class="team-name">🇰🇷 KOR vs 🇨🇿 CZE</span><span class="point-text">韓國隊上屆爆冷出局的陰影猶在，此戰勢必精銳盡出以求穩住陣腳。</span></td><td>19:00</td></tr>
-                            <tr><td>3/6</td><td><span class="team-name">🇨🇿 CZE vs 🇦🇺 AUS</span><span class="point-text">歐洲與大洋洲的球風碰撞。捷克隊的團隊默契極佳，對抗澳洲隊的美式強力棒球。</span></td><td>12:00</td></tr>
-                            <tr class="tpe-highlight"><td>3/6</td><td><span class="team-name" style="color:var(--m-blue);">🇹🇼 TPE vs 🇯🇵 JPN</span><span class="point-text">萬眾矚目！台灣黃金打線挑戰日本「侍Japan」全明星陣容。無論勝負都是最難忘的時刻。</span></td><td>19:00</td></tr>
-                            <tr class="tpe-highlight"><td>3/7</td><td><span class="team-name" style="color:var(--m-blue);">🇨🇿 CZE vs 🇹🇼 TPE</span><span class="point-text">絕對不能輕敵！捷克投手的球速雖不快，但怪異的出手點容易讓打者熄火。這是累積淨勝分的關鍵戰。</span></td><td>12:00</td></tr>
-                            <tr><td>3/7</td><td><span class="team-name">🇰🇷 KOR vs 🇯🇵 JPN</span><span class="point-text">亞洲棒球最高殿堂的「世仇對決」！東京巨蛋將化身為沸騰的壓力鍋。</span></td><td>19:00</td></tr>
-                            <tr class="tpe-highlight"><td>3/8</td><td><span class="team-name" style="color:var(--m-blue);">🇰🇷 KOR vs 🇹🇼 TPE</span><span class="point-text">宿命復仇戰！這場比賽極高機率決定誰能以分組第二晉級。請準備好最強的應援火力。</span></td><td>12:00</td></tr>
-                            <tr><td>3/8</td><td><span class="team-name">🇦🇺 AUS vs 🇯🇵 JPN</span><span class="point-text">澳洲若能咬住比分，將有機會製造本屆賽事最大冷門。</span></td><td>19:00</td></tr>
-                            <tr><td>3/9</td><td><span class="team-name">🇦🇺 AUS vs 🇰🇷 KOR</span><span class="point-text">小組賽尾聲的關鍵戰役。若戰況膠著，此戰可能成為「驟死賽」。</span></td><td>19:00</td></tr>
-                            <tr><td>3/10</td><td><span class="team-name">🇯🇵 JPN vs 🇨🇿 CZE</span><span class="point-text">充滿敬意的友誼之戰，預計將是一場氣氛溫馨的比賽。</span></td><td>19:00</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h3 class="text-sm sm:text-base font-bold text-white safe-wrap leading-snug">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1 safe-wrap leading-relaxed">${item.desc}</p>
+              </div>
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟"
+                class="shrink-0 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-bold flex items-center gap-1 transition active:scale-95">
+                <span>🗺️</span><span class="hidden sm:inline">地圖</span>
+              </a>
             </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.innerHTML = html;
+    }
+
+    function selectDay(dayId) {
+      currentDay = dayId;
+      renderItinerary();
+    }
+
+    // ==================== 8. 行前待辦渲染與互動 ====================
+    function setTodoFilter(f) {
+      todoFilter = f;
+      renderTodos();
+    }
+
+    function renderTodos() {
+      // 更新篩選按鈕樣式
+      document.querySelectorAll('.todo-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === todoFilter;
+        btn.className = active
+          ? 'todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-pink-500 text-white'
+          : 'todo-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/80 text-slate-300 hover:bg-slate-700';
+      });
+
+      const total = appState.todos.length;
+      const doneCount = appState.todos.filter(t => t.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('todo-progress-text').textContent = `${doneCount} / ${total} 完成 (${pct}%)`;
+      document.getElementById('todo-progress-bar').style.width = `${pct}%`;
+
+      const filtered = appState.todos.filter(t => todoFilter === 'ALL' || t.owner === todoFilter);
+      const listEl = document.getElementById('todo-list');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">此篩選條件下沒有待辦項目</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const ownerBadge = t.owner === '政'
+          ? 'bg-sky-500/20 text-sky-300 border-sky-400/30'
+          : t.owner === '芸'
+            ? 'bg-pink-500/20 text-pink-300 border-pink-400/30'
+            : 'bg-slate-700/60 text-slate-300 border-slate-500/30';
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/55 border border-white/5 hover:border-white/15 transition">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" class="custom-checkbox mt-0.5" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm font-bold safe-wrap ${t.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(t.title)}</span>
+                <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${ownerBadge}">${escapeHtml(t.owner)}</span>
+                ${t.cost ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold">${escapeHtml(t.cost)}</span>` : ''}
+              </div>
+              ${t.note ? `<div class="text-xs text-slate-400 mt-0.5 safe-wrap">${escapeHtml(t.note)}</div>` : ''}
+            </div>
+            <button onclick="deleteTodo('${t.id}')" class="shrink-0 p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition text-xs" title="刪除">🗑️</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTodo(id) {
+      const item = appState.todos.find(t => t.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderTodos();
+      }
+    }
+
+    function addTodo(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-todo-title').value.trim();
+      const owner = document.getElementById('new-todo-owner').value;
+      const cost = document.getElementById('new-todo-cost').value.trim();
+      const note = document.getElementById('new-todo-note').value.trim();
+      if (!title) return;
+
+      appState.todos.unshift({
+        id: 't_' + Date.now(),
+        title, done: false, owner, cost, note
+      });
+      e.target.reset();
+      saveState();
+      renderTodos();
+      showToast('已新增待辦項目', 'success');
+    }
+
+    function deleteTodo(id) {
+      appState.todos = appState.todos.filter(t => t.id !== id);
+      saveState();
+      renderTodos();
+    }
+
+    // ==================== 9. 雙人行李清單 ====================
+    function renderPacking() {
+      const total = appState.packing.length;
+      const chengDone = appState.packing.filter(p => p.cheng).length;
+      const yunDone = appState.packing.filter(p => p.yun).length;
+
+      document.getElementById('pack-cheng-text').textContent = `${chengDone} / ${total}`;
+      document.getElementById('pack-cheng-bar').style.width = total ? `${Math.round(chengDone / total * 100)}%` : '0%';
+      document.getElementById('pack-yun-text').textContent = `${yunDone} / ${total}`;
+      document.getElementById('pack-yun-bar').style.width = total ? `${Math.round(yunDone / total * 100)}%` : '0%';
+
+      const listEl = document.getElementById('packing-list');
+      if (!total) {
+        listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">尚未新增行李項目</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.packing.map(p => `
+        <div class="grid grid-cols-12 gap-2 items-center px-3 py-3 hover:bg-white/5 transition">
+          <div class="col-span-6 sm:col-span-7 min-w-0">
+            <div class="text-sm font-bold text-white safe-wrap">${escapeHtml(p.name)}</div>
+            ${p.note ? `<div class="text-[11px] text-slate-400 safe-wrap">${escapeHtml(p.note)}</div>` : ''}
+          </div>
+          <div class="col-span-2 flex justify-center">
+            <input type="checkbox" ${p.cheng ? 'checked' : ''} onchange="togglePack('${p.id}', 'cheng')" class="custom-checkbox cyan" aria-label="政已打包" />
+          </div>
+          <div class="col-span-2 flex justify-center">
+            <input type="checkbox" ${p.yun ? 'checked' : ''} onchange="togglePack('${p.id}', 'yun')" class="custom-checkbox pink" aria-label="芸已打包" />
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex justify-end">
+            <button onclick="deletePack('${p.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition text-xs" title="刪除">🗑️</button>
+          </div>
         </div>
-    </div>
+      `).join('');
+    }
 
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchMainView('itinerary', this)">
-            <span class="nav-icon">📅</span>
-            <span>行程</span>
-        </div>
-        <div class="nav-item" onclick="switchMainView('wbc', this)">
-            <span class="nav-icon">⚾</span>
-            <span>戰情</span>
-        </div>
-        <div class="nav-item" onclick="switchMainView('tools', this)">
-            <span class="nav-icon">🧰</span>
-            <span>工具</span>
-        </div>
-    </div>
+    function togglePack(id, who) {
+      const item = appState.packing.find(p => p.id === id);
+      if (item) {
+        item[who] = !item[who];
+        saveState();
+        renderPacking();
+      }
+    }
 
-    <script>
-        // --- Cloud Integration ---
-        const API_KEY = "$2a$10$ZlTu6LnI34CcBg2pLHujRucoqxSgwivLsQcsdpnLOwhz/q8QWBWQO";
-        const BIN_ID = "697a0edbd0ea881f408d4ed5";
-        let debounceTimer;
-        let countdownInterval;
-        let timeLeft = 10;
+    function addPacking(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-pack-name').value.trim();
+      const note = document.getElementById('new-pack-note').value.trim();
+      if (!name) return;
+      appState.packing.push({
+        id: 'p_' + Date.now(),
+        name, note, cheng: false, yun: false
+      });
+      e.target.reset();
+      saveState();
+      renderPacking();
+      showToast('已新增行李項目', 'success');
+    }
 
-        function updateSyncStatus(status, text) {
-            const dot = document.getElementById('sync-dot');
-            const txt = document.getElementById('sync-text');
-            dot.className = 'sync-dot ' + status;
-            txt.innerText = text;
-        }
+    function deletePack(id) {
+      appState.packing = appState.packing.filter(p => p.id !== id);
+      saveState();
+      renderPacking();
+    }
 
-        function refreshAllTextareas() {
-            setTimeout(() => {
-                document.querySelectorAll('.packing-textarea').forEach(el => autoResize(el));
-            }, 50);
-        }
+    // ==================== 10. 購物伴手禮清單 ====================
+    function setShopFilter(f) {
+      shopFilter = f;
+      renderShopping();
+    }
 
-        async function syncFromCloud() {
-            updateSyncStatus('working', '同步中...');
-            try {
-                const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
-                    headers: { 'X-Master-Key': API_KEY }
-                });
-                if(res.ok) {
-                    const json = await res.json();
-                    const data = json.record;
-                    if(data.shoppingData) {
-                        shoppingData = data.shoppingData;
-                        renderShoppingList();
-                    }
-                    if(data.packing) {
-                        packingData = data.packing;
-                        renderPackingList();
-                    }
-                    if(data.expenses) {
-                        expenseData = data.expenses;
-                        renderExpenseList();
-                    }
-                    updateSyncStatus('active', '已同步');
-                } else {
-                    updateSyncStatus('error', '同步失敗');
-                }
-            } catch(e) {
-                updateSyncStatus('error', '網路錯誤');
-            }
-        }
+    function renderShopping() {
+      document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === shopFilter;
+        btn.className = active
+          ? 'shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 bg-amber-400 text-slate-950'
+          : 'shop-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 bg-slate-800/80 text-slate-300 hover:bg-slate-700';
+      });
 
-        function triggerSyncToCloud() {
-            clearTimeout(debounceTimer);
-            clearInterval(countdownInterval);
-            timeLeft = 10;
-            updateSyncStatus('working', `等待上傳 (${timeLeft}s)...`);
-            
-            countdownInterval = setInterval(() => {
-                timeLeft--;
-                if(timeLeft > 0) {
-                    updateSyncStatus('working', `等待上傳 (${timeLeft}s)...`);
-                } else {
-                    clearInterval(countdownInterval);
-                    updateSyncStatus('working', '上傳中...');
-                }
-            }, 1000);
+      const total = appState.shopping.length;
+      const done = appState.shopping.filter(s => s.done).length;
+      document.getElementById('shop-progress-text').textContent = `${done} / ${total} 已買`;
 
-            debounceTimer = setTimeout(async () => {
-                const data = {
-                    shoppingData: shoppingData,
-                    packing: packingData,
-                    expenses: expenseData
-                };
-                try {
-                    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
-                        method: 'PUT',
-                        headers: { 
-                            'Content-Type': 'application/json',
-                            'X-Master-Key': API_KEY 
-                        },
-                        body: JSON.stringify(data)
-                    });
-                    if(res.ok) updateSyncStatus('active', '已同步');
-                    else updateSyncStatus('error', '上傳失敗');
-                } catch(e) { updateSyncStatus('error', '上傳錯誤'); }
-            }, 10000);
-        }
+      const filtered = appState.shopping.filter(s => shopFilter === 'ALL' || s.cat === shopFilter);
+      const listEl = document.getElementById('shopping-list');
 
-        // --- Standard Logic ---
-        let currentRate = 0.215; 
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">此分類目前沒有項目</div>`;
+        return;
+      }
 
-        function switchMainView(viewName, btn) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            document.getElementById('view-' + viewName).classList.add('active');
-            
-            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
-            btn.classList.add('active');
+      listEl.innerHTML = filtered.map(s => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map || s.name + ' 香港')}`;
+        return `
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/55 border border-white/5 hover:border-white/15 transition">
+            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleShop('${s.id}')" class="custom-checkbox mt-0.5" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[10px] font-bold">${escapeHtml(s.cat)}</span>
+                ${s.buyer ? `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[10px] font-semibold">👤 ${escapeHtml(s.buyer)}</span>` : ''}
+              </div>
+              <div class="text-sm font-bold safe-wrap ${s.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(s.name)}</div>
+              ${s.note ? `<div class="text-xs text-slate-400 mt-0.5 safe-wrap">${escapeHtml(s.note)}</div>` : ''}
+            </div>
+            <div class="shrink-0 flex items-center gap-1">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs" title="搜尋地點">🗺️</a>
+              <button onclick="deleteShop('${s.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 text-xs" title="刪除">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-            document.querySelectorAll('.sub-nav-wrapper').forEach(el => el.classList.remove('active'));
-            if (viewName === 'itinerary') {
-                document.getElementById('sub-nav-itinerary').classList.add('active');
-                setTimeout(() => updateSliderHeight(document.querySelector('#sub-nav-itinerary .sub-tab-btn.active').getAttribute('data-tab')), 10);
-            } else if (viewName === 'tools') {
-                document.getElementById('sub-nav-tools').classList.add('active');
-                refreshAllTextareas();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    function toggleShop(id) {
+      const item = appState.shopping.find(s => s.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderShopping();
+      }
+    }
 
-        function showSubTab(tabId, btn) {
-            const parentViewId = btn.closest('.sub-nav-wrapper').id;
-            
-            if (parentViewId === 'sub-nav-itinerary') {
-                const allBtns = document.querySelectorAll('#sub-nav-itinerary .sub-tab-btn');
-                allBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const index = parseInt(tabId.replace('d', '')) - 1;
-                document.getElementById('itinerary-track').style.transform = `translateX(-${index * 100}%)`;
-                updateSliderHeight(tabId);
-            } else {
-                const parentView = document.getElementById('view-tools');
-                btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                parentView.querySelectorAll('.day-content').forEach(c => {
-                    c.style.display = 'none';
-                    c.classList.remove('active', 'anim-up');
-                });
-                const target = document.getElementById(tabId);
-                target.style.display = 'block';
-                setTimeout(() => {
-                    target.classList.add('active', 'anim-up');
-                    if (tabId === 'shop') refreshAllTextareas();
-                }, 10);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    function addShopping(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-shop-name').value.trim();
+      const cat = document.getElementById('new-shop-cat').value;
+      const buyer = document.getElementById('new-shop-buyer').value.trim();
+      const note = document.getElementById('new-shop-note').value.trim();
+      if (!name) return;
 
-        function updateSliderHeight(tabId) {
-            const activeSlide = document.getElementById(tabId);
-            const track = document.getElementById('itinerary-track');
-            if(activeSlide && track) {
-                setTimeout(() => { track.style.height = activeSlide.offsetHeight + 'px'; }, 10);
-            }
-        }
+      appState.shopping.unshift({
+        id: 's_' + Date.now(),
+        name, cat, buyer, note, done: false, map: name + ' 香港'
+      });
+      e.target.reset();
+      saveState();
+      renderShopping();
+      showToast('已加入購物清單', 'success');
+    }
 
-        let touchStartX = 0;
-        const itineraryView = document.getElementById('view-itinerary');
-        const days = ['d1', 'd2', 'd3', 'd4', 'd5'];
-        itineraryView.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
-        itineraryView.addEventListener('touchend', e => { handleSwipe(touchStartX, e.changedTouches[0].screenX); }, {passive: true});
+    function deleteShop(id) {
+      appState.shopping = appState.shopping.filter(s => s.id !== id);
+      saveState();
+      renderShopping();
+    }
 
-        function handleSwipe(start, end) {
-            const diff = start - end;
-            const currentTab = document.querySelector('#sub-nav-itinerary .sub-tab-btn.active');
-            if (!currentTab) return;
-            const currentIndex = days.indexOf(currentTab.getAttribute('data-tab'));
+    // ==================== 11. 旅遊記帳與分帳 ====================
+    function toTWD(amount, currency) {
+      const rate = appState.rate || 4.15;
+      return currency === 'HKD' ? amount * rate : amount;
+    }
 
-            if (Math.abs(diff) > 60) {
-                if (diff > 0 && currentIndex < days.length - 1) {
-                    showSubTab(days[currentIndex + 1], document.querySelector(`[data-tab="${days[currentIndex + 1]}"]`));
-                } else if (diff < 0 && currentIndex > 0) {
-                    showSubTab(days[currentIndex - 1], document.querySelector(`[data-tab="${days[currentIndex - 1]}"]`));
-                }
-            }
-        }
+    function renderAccounting() {
+      const rate = appState.rate || 4.15;
+      let totalTwd = 0;
+      let chengTwd = 0;
+      let yunTwd = 0;
 
-        // --- Categorized Shopping List Logic ---
-        let shoppingData = JSON.parse(localStorage.getItem('wbc_shopping_v2')) || [
-            { 
-                id: 1, 
-                name: '藥妝 💊', 
-                items: [
-                    { id: 11, text: 'EVE 止痛藥', checked: false },
-                    { id: 12, text: '合利他命', checked: false }
-                ] 
-            },
-            {
-                id: 2,
-                name: 'Uniqlo 👕',
-                items: [
-                    { id: 21, text: '發熱衣', checked: false }
-                ]
-            }
-        ];
+      appState.expenses.forEach(exp => {
+        const twd = toTWD(exp.amount, exp.currency);
+        totalTwd += twd;
+        if (exp.payer === '政') chengTwd += twd;
+        else yunTwd += twd;
+      });
 
-        function renderShoppingList() {
-            const container = document.getElementById('shopping-container');
-            container.innerHTML = '';
-            
-            shoppingData.forEach((cat, catIndex) => {
-                const catDiv = document.createElement('div');
-                catDiv.className = 'shop-category';
-                const header = document.createElement('div');
-                header.className = 'shop-cat-header';
-                header.innerHTML = `
-                    <input class="shop-cat-title" value="${cat.name}" oninput="updateCatName(${catIndex}, this.value)">
-                    <div class="shop-cat-actions">
-                        <button class="shop-cat-del" onclick="deleteCategory(${catIndex})">×</button>
+      document.getElementById('acc-total-twd').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+      document.getElementById('acc-total-hkd').textContent = `約 HK$ ${(totalTwd / rate).toFixed(1)}`;
+      document.getElementById('acc-cheng-twd').textContent = `NT$ ${Math.round(chengTwd).toLocaleString()}`;
+      document.getElementById('acc-cheng-hkd').textContent = `約 HK$ ${(chengTwd / rate).toFixed(1)}`;
+      document.getElementById('acc-yun-twd').textContent = `NT$ ${Math.round(yunTwd).toLocaleString()}`;
+      document.getElementById('acc-yun-hkd').textContent = `約 HK$ ${(yunTwd / rate).toFixed(1)}`;
+
+      // 分帳試算
+      const diff = (chengTwd - yunTwd) / 2;
+      const settleEl = document.getElementById('acc-settlement');
+      if (Math.abs(diff) < 1) {
+        settleEl.textContent = '目前雙方花費平衡，無需補差額 ✨';
+      } else if (diff > 0) {
+        settleEl.innerHTML = `💡 分帳試算：<span class="text-pink-300 font-extrabold">芸</span> 需給 <span class="text-sky-300 font-extrabold">政</span> <span class="text-amber-300 font-black">NT$ ${Math.round(diff).toLocaleString()}</span>（約 HK$ ${(diff / rate).toFixed(1)}）`;
+      } else {
+        const absDiff = Math.abs(diff);
+        settleEl.innerHTML = `💡 分帳試算：<span class="text-sky-300 font-extrabold">政</span> 需給 <span class="text-pink-300 font-extrabold">芸</span> <span class="text-amber-300 font-black">NT$ ${Math.round(absDiff).toLocaleString()}</span>（約 HK$ ${(absDiff / rate).toFixed(1)}）`;
+      }
+
+      // 依日期分組渲染明細
+      const listEl = document.getElementById('expense-list');
+      if (!appState.expenses.length) {
+        listEl.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">
+            目前還沒有記帳紀錄，快在上方新增第一筆花費吧！💸
+          </div>
+        `;
+        return;
+      }
+
+      const dayOrder = ['行前', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'];
+      const grouped = {};
+      appState.expenses.forEach(e => {
+        if (!grouped[e.day]) grouped[e.day] = [];
+        grouped[e.day].push(e);
+      });
+
+      let html = '';
+      dayOrder.forEach(day => {
+        const items = grouped[day];
+        if (!items || !items.length) return;
+        const daySum = items.reduce((acc, cur) => acc + toTWD(cur.amount, cur.currency), 0);
+
+        html += `
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-900/70 border-b border-white/10 flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-300">📅 ${day}</span>
+              <span class="text-xs font-bold text-slate-300">小計 NT$ ${Math.round(daySum).toLocaleString()}</span>
+            </div>
+            <div class="divide-y divide-white/5">
+              ${items.map(item => {
+                const twd = toTWD(item.amount, item.currency);
+                const payerCls = item.payer === '政' ? 'bg-sky-500/20 text-sky-300' : 'bg-pink-500/20 text-pink-300';
+                return `
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${payerCls}">${item.payer}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-semibold">${escapeHtml(item.cat)}</span>
+                      </div>
+                      <div class="text-sm font-bold text-white safe-wrap">${escapeHtml(item.title)}</div>
+                      ${item.note ? `<div class="text-[11px] text-slate-400 safe-wrap">${escapeHtml(item.note)}</div>` : ''}
                     </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-sm font-extrabold text-emerald-300">
+                        ${item.currency === 'HKD' ? 'HK$' : 'NT$'} ${item.amount.toLocaleString()}
+                      </div>
+                      ${item.currency === 'HKD' ? `<div class="text-[10px] text-slate-400">≈ NT$ ${Math.round(twd).toLocaleString()}</div>` : ''}
+                    </div>
+                    <button onclick="deleteExpense('${item.id}')" class="shrink-0 p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 text-xs" title="刪除">🗑️</button>
+                  </div>
                 `;
-                catDiv.appendChild(header);
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
 
-                const tableContainer = document.createElement('div');
-                tableContainer.className = 'shop-items-container';
-                const table = document.createElement('table');
-                table.className = 'packing-table';
-                
-                cat.items.forEach((item, itemIndex) => {
-                    const tr = document.createElement('tr');
-                    let linkHtml = '';
-                    if (item.isEditingLink || !item.link) {
-                        linkHtml = `<input type="text" class="packing-input" placeholder="貼上網址..." 
-                                    value="${item.link || ''}" 
-                                    onblur="saveShopLink(${catIndex}, ${itemIndex}, this.value)"
-                                    onkeydown="if(event.key==='Enter') this.blur()" style="font-size:12px; color:var(--m-blue);">`;
-                    } else {
-                        linkHtml = `<a href="${item.link}" target="_blank" class="link-badge">🔗</a>
-                                    <button class="edit-link-btn" onclick="enableLinkEdit(${catIndex}, ${itemIndex})">✎</button>`;
-                    }
+      listEl.innerHTML = html;
+    }
 
-                    tr.innerHTML = `
-                        <td style="width:30px; text-align:center;">
-                            <input type="checkbox" class="packing-check" ${item.checked ? 'checked' : ''} onchange="toggleShopCheck(${catIndex}, ${itemIndex})">
-                        </td>
-                        <td>
-                            <textarea class="packing-textarea ${item.checked ? 'checked' : ''}" rows="1" oninput="autoResize(this); updateShopItem(${catIndex}, ${itemIndex}, this.value)">${item.text}</textarea>
-                        </td>
-                        <td style="width:90px; text-align:center;">
-                            ${linkHtml}
-                        </td>
-                        <td style="width:30px; text-align:center;">
-                            <button class="packing-del" onclick="deleteShopItem(${catIndex}, ${itemIndex})">×</button>
-                        </td>
-                    `;
-                    table.appendChild(tr);
-                });
-                
-                const addRow = document.createElement('div');
-                addRow.style.padding = "5px 0";
-                addRow.style.textAlign = "center";
-                addRow.innerHTML = `<button class="shop-item-btn" onclick="addShopItemToCategory(${catIndex})">+ 新增項目</button>`;
-                
-                tableContainer.appendChild(table);
-                tableContainer.appendChild(addRow);
-                catDiv.appendChild(tableContainer);
-                container.appendChild(catDiv);
-            });
-            
-            refreshAllTextareas();
-            localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData));
+    function addExpense(e) {
+      e.preventDefault();
+      const day = document.getElementById('exp-day').value;
+      const payer = document.getElementById('exp-payer').value;
+      const cat = document.getElementById('exp-cat').value;
+      const title = document.getElementById('exp-title').value.trim();
+      const currency = document.getElementById('exp-currency').value;
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const note = document.getElementById('exp-note').value.trim();
+
+      if (!title || isNaN(amount) || amount <= 0) return;
+
+      appState.expenses.unshift({
+        id: 'e_' + Date.now(),
+        day, payer, cat, title, currency, amount, note
+      });
+
+      document.getElementById('exp-title').value = '';
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-note').value = '';
+      saveState();
+      renderAccounting();
+      showToast('已新增記帳紀錄', 'success');
+    }
+
+    function deleteExpense(id) {
+      appState.expenses = appState.expenses.filter(e => e.id !== id);
+      saveState();
+      renderAccounting();
+    }
+
+    // ==================== 12. 彈跳動畫 SVG 圓餅圖 Modal ====================
+    function openChartModal() {
+      const modal = document.getElementById('chart-modal');
+      const body = document.getElementById('chart-body');
+      modal.classList.remove('hidden');
+
+      const totalsByCat = {};
+      let grandTotal = 0;
+      appState.expenses.forEach(e => {
+        const twd = toTWD(e.amount, e.currency);
+        totalsByCat[e.cat] = (totalsByCat[e.cat] || 0) + twd;
+        grandTotal += twd;
+      });
+
+      if (grandTotal <= 0) {
+        body.innerHTML = `<div class="py-10 text-slate-400 text-sm text-center">目前還沒有任何花費紀錄可以繪製圖表 📊</div>`;
+        return;
+      }
+
+      const palette = {
+        '餐飲': '#fbbf24',
+        '購物': '#ff2e93',
+        '交通': '#38bdf8',
+        '伴手禮': '#34d399',
+        '門票住宿': '#a78bfa'
+      };
+
+      const entries = Object.entries(totalsByCat).sort((a, b) => b[1] - a[1]);
+      const radius = 70;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativePct = 0;
+
+      const slicesSvg = entries.map(([cat, val]) => {
+        const pct = val / grandTotal;
+        const dash = pct * circumference;
+        const offset = -cumulativePct * circumference;
+        cumulativePct += pct;
+        const color = palette[cat] || '#94a3b8';
+        return `
+          <circle r="${radius}" cx="100" cy="100" fill="transparent"
+            stroke="${color}" stroke-width="32"
+            stroke-dasharray="${dash} ${circumference}"
+            stroke-dashoffset="${offset}"
+            transform="rotate(-90 100 100)" />
+        `;
+      }).join('');
+
+      const legendHtml = entries.map(([cat, val]) => {
+        const pct = ((val / grandTotal) * 100).toFixed(1);
+        const color = palette[cat] || '#94a3b8';
+        return `
+          <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-b border-white/5 last:border-0">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
+              <span class="font-bold text-slate-200">${escapeHtml(cat)}</span>
+            </div>
+            <div class="text-right">
+              <span class="font-extrabold text-white">NT$ ${Math.round(val).toLocaleString()}</span>
+              <span class="text-slate-400 ml-1">(${pct}%)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="relative w-52 h-52 mb-5">
+          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-lg">
+            ${slicesSvg}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-[11px] text-slate-400 font-semibold">總花費</span>
+            <span class="text-base font-black text-amber-300">NT$ ${Math.round(grandTotal).toLocaleString()}</span>
+          </div>
+        </div>
+        <div class="w-full space-y-0.5">${legendHtml}</div>
+      `;
+    }
+
+    function closeChartModal() {
+      document.getElementById('chart-modal').classList.add('hidden');
+    }
+
+    // ==================== 13. 選配 JSONBin 雲端同步 ====================
+    function getSyncConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function updateSyncIndicator() {
+      const cfg = getSyncConfig();
+      const dot = document.getElementById('sync-badge-dot');
+      if (cfg.binId && cfg.apiKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      }
+    }
+
+    function openSyncModal() {
+      const cfg = getSyncConfig();
+      document.getElementById('sync-bin-id').value = cfg.binId || '';
+      document.getElementById('sync-api-key').value = cfg.apiKey || '';
+      document.getElementById('sync-last-status').textContent = cfg.binId ? '已設定 JSONBin，編輯後將自動於 10 秒後上傳' : '尚未設定雲端同步（目前僅本機儲存）';
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+
+    function saveSyncConfig() {
+      const binId = document.getElementById('sync-bin-id').value.trim();
+      const apiKey = document.getElementById('sync-api-key').value.trim();
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify({ binId, apiKey }));
+      updateSyncIndicator();
+      showToast(binId && apiKey ? '已儲存雲端同步設定' : '已清除雲端同步設定', 'success');
+      closeSyncModal();
+    }
+
+    function scheduleAutoSync() {
+      const cfg = getSyncConfig();
+      if (!cfg.binId || !cfg.apiKey) return;
+
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncSeconds = 10;
+      const bar = document.getElementById('auto-sync-bar');
+      const txt = document.getElementById('auto-sync-text');
+      bar.classList.remove('hidden');
+      txt.textContent = `偵測到變更，將於 ${autoSyncSeconds} 秒後自動同步至雲端...`;
+
+      autoSyncTimer = setInterval(() => {
+        autoSyncSeconds--;
+        if (autoSyncSeconds <= 0) {
+          clearInterval(autoSyncTimer);
+          autoSyncTimer = null;
+          syncUploadNow();
+        } else {
+          txt.textContent = `偵測到變更，將於 ${autoSyncSeconds} 秒後自動同步至雲端...`;
         }
-        
-        function autoResize(el) {
-            el.style.height = 'auto';
-            el.style.height = (el.scrollHeight + 2) + 'px';
-        }
+      }, 1000);
+    }
 
-        function addCategory() {
-            shoppingData.push({ id: Date.now(), name: '新類別 (點擊修改)', items: [] });
-            renderShoppingList(); triggerSyncToCloud();
-        }
-        
-        function deleteCategory(index) { if(confirm('確定刪除此類別？')) { shoppingData.splice(index, 1); renderShoppingList(); triggerSyncToCloud(); } }
-        function updateCatName(index, val) { shoppingData[index].name = val; localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData)); triggerSyncToCloud(); }
-        function addShopItemToCategory(catIndex) { shoppingData[catIndex].items.push({ id: Date.now(), text: '', checked: false }); renderShoppingList(); triggerSyncToCloud(); }
-        function deleteShopItem(catIndex, itemIndex) { shoppingData[catIndex].items.splice(itemIndex, 1); renderShoppingList(); triggerSyncToCloud(); }
-        function toggleShopCheck(catIndex, itemIndex) { shoppingData[catIndex].items[itemIndex].checked = !shoppingData[catIndex].items[itemIndex].checked; renderShoppingList(); triggerSyncToCloud(); }
-        function updateShopItem(catIndex, itemIndex, val) { shoppingData[catIndex].items[itemIndex].text = val; localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData)); triggerSyncToCloud(); }
+    async function syncUploadNow() {
+      const cfg = getSyncConfig();
+      if (!cfg.binId || !cfg.apiKey) {
+        showToast('請先填入 JSONBin Bin ID 與 API Key', 'error');
+        return;
+      }
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      document.getElementById('auto-sync-bar').classList.add('hidden');
 
-        function saveShopLink(cIdx, iIdx, val) {
-            shoppingData[cIdx].items[iIdx].link = val;
-            shoppingData[cIdx].items[iIdx].isEditingLink = false;
-            renderShoppingList(); triggerSyncToCloud();
-        }
-        function enableLinkEdit(cIdx, iIdx) {
-            shoppingData[cIdx].items[iIdx].isEditingLink = true;
-            renderShoppingList();
-        }
-
-        // --- EXPENSE TRACKER LOGIC ---
-        const defaultExpenses = [
-            { id: 1, dateTitle: 'Day 1 (3/5)', items: [] },
-            { id: 2, dateTitle: 'Day 2 (3/6)', items: [] },
-            { id: 3, dateTitle: 'Day 3 (3/7)', items: [] },
-            { id: 4, dateTitle: 'Day 4 (3/8)', items: [] },
-            { id: 5, dateTitle: 'Day 5 (3/9)', items: [] }
-        ];
-
-        let expenseData = JSON.parse(localStorage.getItem('wbc_expense_v1')) || JSON.parse(JSON.stringify(defaultExpenses));
-        let expenseChart = null; 
-
-        function initChart() {
-            const ctx = document.getElementById('expenseChart').getContext('2d');
-            expenseChart = new Chart(ctx, {
-                type: 'doughnut',
-                plugins: [ChartDataLabels],
-                data: {
-                    labels: ['餐飲', '購物', '交通', '伴手禮'],
-                    datasets: [{
-                        data: [0, 0, 0, 0],
-                        backgroundColor: [
-                            '#B87878', // Red (Eat)
-                            '#D6C6B0', // Tan (Shop)
-                            '#7D8A93', // Blue (Transport)
-                            '#9EAFA2'  // Green (Gift)
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
-                        datalabels: {
-                            color: '#fff',
-                            font: { weight: 'bold', size: 12 },
-                            formatter: (value, ctx) => {
-                                let sum = 0;
-                                let dataArr = ctx.chart.data.datasets[0].data;
-                                dataArr.map(data => { sum += data; });
-                                if (sum === 0) return '';
-                                let percentage = (value * 100 / sum).toFixed(0) + "%";
-                                return value > 0 ? percentage : '';
-                            }
-                        }
-                    }
-                }
-            });
-        }
-        
-        function openChart() {
-            document.getElementById('chart-modal').classList.add('active');
-            updateChart(); 
-        }
-        
-        function closeChart() {
-            document.getElementById('chart-modal').classList.remove('active');
-        }
-
-        function updateChart() {
-            if(!expenseChart) return;
-            
-            let totals = { 'food': 0, 'shop': 0, 'transport': 0, 'gift': 0 };
-            
-            expenseData.forEach(date => {
-                date.items.forEach(item => {
-                    let price = parseFloat(item.price) || 0;
-                    if(item.curr === 'JPY') price = price * currentRate;
-                    let cat = item.cat || 'food'; 
-                    if(totals[cat] !== undefined) totals[cat] += price;
-                });
-            });
-
-            expenseChart.data.datasets[0].data = [
-                totals['food'], totals['shop'], totals['transport'], totals['gift']
-            ];
-            expenseChart.update();
-        }
-
-        function renderExpenseList() {
-            const container = document.getElementById('expense-container');
-            const grandTotalEl = document.getElementById('expense-grand-total');
-            container.innerHTML = '';
-            
-            let grandJPY = 0;
-            let grandTWD = 0;
-
-            expenseData.forEach((dateBlock, dIndex) => {
-                let subJPY = 0;
-                let subTWD = 0;
-                dateBlock.items.forEach(item => {
-                    let p = parseFloat(item.price);
-                    if(isNaN(p)) p = 0;
-                    if(item.curr === 'JPY') subJPY += p; else subTWD += p;
-                });
-                grandJPY += subJPY;
-                grandTWD += subTWD;
-
-                const block = document.createElement('div');
-                block.className = 'expense-date-block';
-                
-                block.innerHTML = `
-                    <div class="expense-header">
-                        <input class="expense-date-input" value="${dateBlock.dateTitle}" oninput="updateExpTitle(${dIndex}, this.value)">
-                        <span class="expense-summary" id="exp-total-${dIndex}">¥ ${subJPY} | $ ${subTWD}</span>
-                    </div>
-                    <div class="expense-body" id="exp-body-${dIndex}">
-                        </div>
-                    <div class="expense-add-row">
-                        <button class="expense-item-btn" onclick="addExpItem(${dIndex})">+ 新增消費</button>
-                    </div>
-                `;
-
-                const body = block.querySelector(`#exp-body-${dIndex}`);
-                dateBlock.items.forEach((item, iIndex) => {
-                    const row = document.createElement('div');
-                    row.className = 'expense-row';
-                    const catSelect = `
-                        <select class="expense-cat-select" onchange="updateExpItem(${dIndex}, ${iIndex}, 'cat', this.value)">
-                            <option value="food" ${item.cat === 'food' ? 'selected' : ''}>餐飲</option>
-                            <option value="shop" ${item.cat === 'shop' ? 'selected' : ''}>購物</option>
-                            <option value="transport" ${item.cat === 'transport' ? 'selected' : ''}>交通</option>
-                            <option value="gift" ${item.cat === 'gift' ? 'selected' : ''}>伴手禮</option>
-                        </select>
-                    `;
-
-                    row.innerHTML = `
-                        <input class="expense-item-input" placeholder="項目" value="${item.name}" oninput="updateExpItem(${dIndex}, ${iIndex}, 'name', this.value)">
-                        ${catSelect}
-                        <input type="number" class="expense-price-input" placeholder="0" value="${item.price}" oninput="updateExpItem(${dIndex}, ${iIndex}, 'price', this.value)">
-                        <select class="expense-currency" onchange="updateExpItem(${dIndex}, ${iIndex}, 'curr', this.value)">
-                            <option value="JPY" ${item.curr === 'JPY' ? 'selected' : ''}>JPY</option>
-                            <option value="TWD" ${item.curr === 'TWD' ? 'selected' : ''}>TWD</option>
-                        </select>
-                        <button class="shop-cat-del" style="font-size:18px;" onclick="deleteExpItem(${dIndex}, ${iIndex})">×</button>
-                    `;
-                    body.appendChild(row);
-                });
-                container.appendChild(block);
-            });
-            
-            if(grandTotalEl) grandTotalEl.innerText = `Total: ¥ ${grandJPY} | $ ${grandTWD}`;
-            localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData));
-        }
-
-        function recalculateTotals() {
-            let grandJPY = 0;
-            let grandTWD = 0;
-            expenseData.forEach((block, dIdx) => {
-                let subJPY = 0;
-                let subTWD = 0;
-                block.items.forEach(item => {
-                    let p = parseFloat(item.price);
-                    if(isNaN(p)) p = 0;
-                    if(item.curr === 'JPY') subJPY += p;
-                    else subTWD += p;
-                });
-                const subEl = document.getElementById(`exp-total-${dIdx}`);
-                if(subEl) subEl.innerText = `¥ ${subJPY} | $ ${subTWD}`;
-                grandJPY += subJPY; grandTWD += subTWD;
-            });
-            const grandEl = document.getElementById('expense-grand-total');
-            if(grandEl) grandEl.innerText = `Total: ¥ ${grandJPY} | $ ${grandTWD}`;
-        }
-
-        function updateExpTitle(idx, val) { expenseData[idx].dateTitle = val; localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData)); triggerSyncToCloud(); }
-        function addExpItem(idx) { expenseData[idx].items.push({ name: '', price: '', curr: 'JPY', cat: 'food' }); renderExpenseList(); triggerSyncToCloud(); }
-        function deleteExpItem(dIdx, iIdx) { expenseData[dIdx].items.splice(iIdx, 1); renderExpenseList(); triggerSyncToCloud(); }
-        function updateExpItem(dIdx, iIdx, field, val) { 
-            expenseData[dIdx].items[iIdx][field] = val; 
-            if(field === 'price' || field === 'curr') recalculateTotals();
-            localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData)); 
-            triggerSyncToCloud(); 
-        }
-
-        // --- Packing List Logic ---
-        let packingData = JSON.parse(localStorage.getItem('wbc_packing_v1')) || [
-            { id: 1, text: '護照', qty: 1, checked: false }, 
-            { id: 2, text: '日幣', qty: 1, checked: false }, 
-            { id: 3, text: '網卡', qty: 1, checked: false }, 
-            { id: 4, text: '球衣', qty: 1, checked: false }
-        ];
-        function renderPackingList() {
-            const table = document.getElementById('packing-table-body'); 
-            table.innerHTML = '';
-            packingData.forEach((item, index) => {
-                const tr = document.createElement('tr');
-                const qty = item.qty || 1;
-                tr.innerHTML = `
-                    <td style="width:30px; text-align:center;">
-                        <input type="checkbox" class="packing-check" ${item.checked ? 'checked' : ''} onchange="togglePackingCheck(${index})">
-                    </td>
-                    <td>
-                        <input type="text" class="packing-input ${item.checked ? 'checked' : ''}" value="${item.text}" oninput="updatePackingText(${index}, this.value)">
-                    </td>
-                    <td style="width:40px; text-align:center;">
-                        <input type="number" class="qty-input" value="${qty}" oninput="updatePackingQty(${index}, this.value)">
-                    </td>
-                    <td style="width:30px; text-align:center;">
-                        <button class="packing-del" onclick="deletePackingItem(${index})">×</button>
-                    </td>
-                `;
-                table.appendChild(tr);
-            });
-            localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData));
-        }
-        function addPackingItem() { packingData.push({ id: Date.now(), text: '', qty: 1, checked: false }); renderPackingList(); triggerSyncToCloud(); }
-        function deletePackingItem(index) { packingData.splice(index, 1); renderPackingList(); triggerSyncToCloud(); }
-        function togglePackingCheck(index) { packingData[index].checked = !packingData[index].checked; renderPackingList(); triggerSyncToCloud(); }
-        function updatePackingText(index, value) { packingData[index].text = value; localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData)); triggerSyncToCloud(); }
-        function updatePackingQty(index, value) { packingData[index].qty = value; localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData)); triggerSyncToCloud(); }
-
-        // Calculator (Dual Proxy Fetch for Stability)
-        async function fetchRate() {
-            if (!navigator.onLine) { document.getElementById('rate-source').innerText = `⚠️ 資料來源: 預設值 (目前離線)`; return; }
-            try {
-                let text = '';
-                const botUrl = 'https://rate.bot.com.tw/xrt/flcsv/0/day';
-                
-                try {
-                    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(botUrl)}`);
-                    const data = await res.json();
-                    if(data && data.contents) text = data.contents;
-                    else throw new Error("No contents");
-                } catch(e1) {
-                    const res2 = await fetch(`https://api.codetabs.com/v1/proxy?quest=${botUrl}`);
-                    text = await res2.text();
-                }
-
-                if(!text) throw new Error("Fetch empty");
-
-                const lines = text.split('\n');
-                const jpyLine = lines.find(line => line.includes('JPY'));
-                if(jpyLine) {
-                    const cols = jpyLine.split(',');
-                    let cashSell = parseFloat(cols[12]);
-                    if (isNaN(cashSell) || cashSell === 0) cashSell = parseFloat(cols[2]); 
-                    
-                    if(!isNaN(cashSell) && cashSell > 0) {
-                        currentRate = cashSell;
-                        document.getElementById('rate-val').innerText = currentRate.toFixed(4);
-                        const now = new Date();
-                        document.getElementById('rate-source').innerText = `資料來源: 台灣銀行 (現金賣出) | 更新: ${now.toLocaleTimeString()}`;
-                    }
-                }
-            } catch(e) { 
-                console.log('BOT Fetch Failed', e);
-                document.getElementById('rate-source').innerText = `⚠️ 匯率連線失敗，使用預設值`;
-            }
-        }
-
-        function calc(source) {
-            const jpy = parseFloat(document.getElementById('input-jpy').value);
-            const twd = parseFloat(document.getElementById('input-twd').value);
-            if (source === 'jpy' && !isNaN(jpy)) document.getElementById('input-twd').value = (jpy * currentRate).toFixed(0);
-            else if (source === 'twd' && !isNaN(twd)) document.getElementById('input-jpy').value = (twd / currentRate).toFixed(0);
-        }
-        function resetCalc() { document.getElementById('input-jpy').value = ''; document.getElementById('input-twd').value = ''; }
-
-        // Init
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchRate(); 
-            
-            document.getElementById('input-jpy').addEventListener('input', () => calc('jpy'));
-            document.getElementById('input-twd').addEventListener('input', () => calc('twd'));
-            
-            renderPackingList();
-            renderShoppingList();
-            renderExpenseList(); 
-            initChart(); 
-            syncFromCloud(); 
-            
-            setTimeout(() => updateSliderHeight('d1'), 100);
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': cfg.apiKey
+          },
+          body: JSON.stringify(appState)
         });
-    </script>
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        showToast('☁️ 已成功上傳至雲端！', 'success');
+      } catch (err) {
+        showToast('雲端上傳失敗，請檢查 Bin ID 與 API Key', 'error');
+      }
+    }
+
+    async function syncDownloadNow() {
+      const cfg = getSyncConfig();
+      if (!cfg.binId || !cfg.apiKey) {
+        showToast('請先填入 JSONBin Bin ID 與 API Key', 'error');
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, {
+          headers: { 'X-Master-Key': cfg.apiKey }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.record) {
+          appState = { ...appState, ...data.record };
+          saveState(false);
+          renderAll();
+          showToast('☁️ 已從雲端下載最新進度！', 'success');
+          closeSyncModal();
+        }
+      } catch (err) {
+        showToast('雲端下載失敗，請檢查 Bin ID 與 API Key', 'error');
+      }
+    }
+
+    // ==================== 14. 工具函式與初始化 ====================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderItinerary();
+      renderTodos();
+      renderPacking();
+      renderShopping();
+      renderAccounting();
+      updateSyncIndicator();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab('itinerary');
+      renderAll();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      fetchLiveRate(false);
+    });
+  </script>
 </body>
 </html>

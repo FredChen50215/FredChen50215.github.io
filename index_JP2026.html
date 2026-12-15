@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 WBC 應援之旅</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Russo+One&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+    <style>
+        /* --- Light Morandi x Baseball x iOS 26 Design System --- */
+        :root {
+            --radius-l: 32px; --radius-m: 20px; --radius-s: 12px;
+            --font-stack: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+            --font-sport: 'Russo One', sans-serif; 
+            --font-ukiyo: 'Noto Serif JP', serif;
+            
+            /* Light Mode */
+            --bg-base: #F5F5F0; --text-main: #444444; --text-sub: #666666; --text-muted: #999999;
+            --m-blue: #7D8A93; --m-red: #B87878; --m-green: #9EAFA2; --m-tan: #D6C6B0;
+            --m-grey: #A0A0A0; --m-gold: #C5A065;
+            --glass-bg: rgba(255, 255, 255, 0.85); --glass-border: rgba(255, 255, 255, 0.9); --glass-blur: blur(35px);
+            --shadow-soft: 0 10px 30px -5px rgba(125, 138, 147, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            
+            /* Header Specific */
+            --ukiyo-bg: #F4F1EA; --ukiyo-navy: #1D365D; --ukiyo-red: #C63D0F;     
+            --gold-light: #F9E79F; --gold-main: #D4AC0D; --gold-dark: #9A7D0A;
+
+            --table-bg: rgba(255,255,255,0.7); --table-row-hover: rgba(125, 138, 147, 0.05); --highlight-bg: rgba(184, 120, 120, 0.08);
+            
+            --input-bg: rgba(255, 255, 255, 0.6);
+            --nav-bg: rgba(255, 255, 255, 0.25); --nav-blur: blur(50px); --nav-border: rgba(255, 255, 255, 0.3);
+            --nav-active: #444444; --nav-inactive: #888888; 
+            
+            --status-ok: #4CAF50; --status-warn: #FFC107; --status-err: #F44336;
+            --svg-fill: #FFFFFF; --svg-stroke: var(--m-blue);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-base: #121212; --text-main: #E0E0E0; --text-sub: #B0B0B0; --text-muted: #777777;
+                --m-blue: #94A8B3; --m-red: #D18C8C; --m-green: #B3C7B7; --m-tan: #E0D0BA;
+                --glass-bg: rgba(30, 30, 35, 0.75); --glass-border: rgba(255, 255, 255, 0.15);
+                --shadow-soft: 0 10px 40px -5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+                
+                --ukiyo-bg: #2B2B30; --ukiyo-navy: #4A6fa5; --ukiyo-red: #E57373;
+                
+                --table-bg: rgba(44, 44, 46, 0.6); --table-row-hover: rgba(255, 255, 255, 0.05); --highlight-bg: rgba(209, 140, 140, 0.15);
+                --input-bg: rgba(60, 60, 65, 0.6);
+                --nav-bg: rgba(30, 30, 35, 0.35); --nav-border: rgba(255, 255, 255, 0.1);
+                --nav-active: #FFFFFF; --nav-inactive: #888888;
+                --svg-fill: #2C2C2E; --svg-stroke: #94A8B3;
+            }
+        }
+
+        body {
+            font-family: var(--font-stack); margin: 0; padding: 0; color: var(--text-main); background-color: var(--bg-base);
+            -webkit-font-smoothing: antialiased; padding-bottom: 120px; min-height: 100vh; overflow-x: hidden; width: 100%;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(circle at 10% 10%, rgba(125, 138, 147, 0.15), transparent 60%), radial-gradient(circle at 90% 20%, rgba(184, 120, 120, 0.1), transparent 50%), radial-gradient(circle at 50% 90%, rgba(158, 175, 162, 0.1), transparent 50%);
+            background-attachment: fixed; background-size: cover; overscroll-behavior-x: none;
+        }
+
+        /* --- Header --- */
+        .ukiyo-header {
+            position: relative; background-color: var(--ukiyo-bg);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            padding: 50px 24px 70px; overflow: hidden; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
+            margin-bottom: 20px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2); text-align: center; border-bottom: 4px solid var(--ukiyo-navy);
+        }
+        .sun-ball { position: absolute; top: -20px; right: -20px; width: 180px; height: 180px; background: var(--ukiyo-red); border-radius: 50%; opacity: 0.15; z-index: 0; }
+        .sun-ball::after { content: ''; position: absolute; width: 140px; height: 140px; border: 4px dashed var(--ukiyo-bg); border-radius: 50%; top: 20px; left: 20px; opacity: 0.5; }
+        .wave-pattern { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: radial-gradient(circle at 10px -7px, transparent 20px, var(--ukiyo-navy) 21px, var(--ukiyo-navy) 23px, transparent 24px) 0 0, radial-gradient(circle at 10px 27px, transparent 20px, var(--ukiyo-navy) 21px, var(--ukiyo-navy) 23px, transparent 24px) 50px 0; background-size: 100px 100px; opacity: 0.3; z-index: 0; }
+        .header-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .gold-medal { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 0 0 3px rgba(255,255,255,0.4); margin-bottom: 12px; color: #FFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); position: relative; }
+        .gold-medal::before { content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+        .gm-text-main { font-family: var(--font-sport); font-size: 12px; line-height: 1; margin-bottom: 2px; }
+        .gm-text-sub { font-family: var(--font-stack); font-size: 9px; font-weight: 900; letter-spacing: 1px; }
+        .ukiyo-title { margin: 0; padding: 0; font-family: var(--font-ukiyo); font-size: 56px; line-height: 1; color: var(--ukiyo-navy); letter-spacing: 0px; text-shadow: 2px 2px 0px rgba(244, 241, 234, 0.8); position: relative; }
+        .ukiyo-year { font-family: var(--font-sport); font-size: 20px; color: var(--m-gold); letter-spacing: 6px; margin-top: 5px; font-weight: 400; }
+        .decor-line { width: 40px; height: 4px; background: var(--ukiyo-red); margin: 10px auto 0; border-radius: 2px; }
+
+        /* --- Sync Status --- */
+        .sync-container { position: absolute; top: 15px; left: 15px; z-index: 1000; display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        @media (prefers-color-scheme: dark) { .sync-container { background: rgba(30, 30, 35, 0.6); border: 1px solid rgba(255,255,255,0.1); } }
+        .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); transition: background 0.3s; }
+        .sync-text { font-size: 10px; font-weight: 700; color: var(--text-sub); width: 85px; text-align: left; }
+        .sync-dot.active { background: var(--status-ok); box-shadow: 0 0 5px var(--status-ok); }
+        .sync-dot.working { background: var(--status-warn); animation: pulse-warn 1s infinite; }
+        .sync-dot.error { background: var(--status-err); }
+        @keyframes pulse-warn { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- Navigation --- */
+        .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 280px; background: var(--nav-bg); backdrop-filter: var(--nav-blur); -webkit-backdrop-filter: var(--nav-blur); border: 1px solid var(--nav-border); height: 50px; border-radius: 30px; display: flex; justify-content: space-evenly; align-items: center; z-index: 1000; box-shadow: 0 5px 25px rgba(0,0,0,0.15); }
+        .nav-item { flex: 0 0 auto; width: 60px; text-align: center; cursor: pointer; color: var(--nav-inactive); font-size: 9px; font-weight: 700; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .nav-item.active { color: var(--nav-active); transform: translateY(-2px); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .nav-icon { font-size: 18px; display: block; margin-bottom: 0; }
+
+        .sub-nav-wrapper { position: sticky; top: 10px; z-index: 900; margin: 0 20px 15px; display: none; }
+        .sub-nav-wrapper.active { display: block; animation: fadeIn 0.3s ease; }
+        .sub-tabs-container { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 50px; padding: 4px; display: flex; justify-content: flex-start; gap: 4px; overflow-x: auto; scrollbar-width: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .sub-tabs-container::-webkit-scrollbar { display: none; }
+        .sub-tab-btn { flex: 0 0 auto; border: none; background: transparent; padding: 8px 16px; border-radius: 40px; font-family: var(--font-stack); font-size: 13px; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease; text-align: center; font-weight: 600; min-width: 50px; }
+        .sub-tab-btn.active { background: var(--text-main); color: var(--bg-base); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        /* --- Content Layout --- */
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        .day-content { display: none; padding: 10px 20px 20px; }
+        .day-content.active { display: block; }
+        
+        .slider-viewport { overflow: hidden; width: 100%; position: relative; }
+        .slider-track { display: flex; width: 100%; align-items: flex-start; will-change: transform, height; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), height 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        .slider-track > .day-content { display: block !important; min-width: 100%; opacity: 1; padding: 10px 20px 20px; box-sizing: border-box; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .anim-up { animation: slideUp 0.4s ease-out; }
+
+        /* --- Components --- */
+        .flight-widget { margin: 0 20px 15px; padding: 20px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: var(--shadow-soft); display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .flight-widget::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 8px; right: 8px; border: 1px dashed rgba(125, 138, 147, 0.3); border-radius: 20px; pointer-events: none; }
+        .flight-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; font-weight: 600; }
+        .flight-val { font-family: var(--font-serif); font-size: 20px; font-weight: 800; color: var(--text-main); }
+        .flight-icon { font-size: 18px; color: var(--m-blue); transform: rotate(45deg); opacity: 0.8; }
+        .term-tag { font-size: 10px; background: var(--m-red); color: #fff; padding: 1px 5px; border-radius: 4px; margin-left: 4px; font-family: var(--font-stack); vertical-align: middle; }
+
+        .timeline-item { display: flex; margin-bottom: 30px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: 24px; top: 18px; bottom: -35px; width: 2px; background: linear-gradient(to bottom, var(--m-blue) 0%, rgba(0,0,0,0) 100%); z-index: 0; opacity: 0.3; }
+        .timeline-item:last-child::before { display: none; }
+        .time-col { min-width: 50px; padding-top: 2px; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+        .diamond-dot { width: 12px; height: 12px; background: var(--bg-base); border: 3px solid var(--m-blue); transform: rotate(45deg); margin-bottom: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .time-text { font-size: 15px; font-weight: 700; color: var(--m-blue); background: var(--glass-bg); padding: 2px 5px; border-radius: 6px; }
+
+        .card { flex: 1; margin-left: 15px; padding: 22px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-m); box-shadow: var(--shadow-soft); position: relative; overflow: hidden; transition: transform 0.2s; }
+        .card-title { font-family: var(--font-stack); font-size: 18px; font-weight: 800; margin-bottom: 10px; color: var(--text-main); border-bottom: 1px solid var(--glass-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .info-grid { display: grid; gap: 10px; }
+        .info-row { font-size: 14px; line-height: 1.6; color: var(--text-sub); display: flex; align-items: baseline; font-weight: 500; }
+        .info-text { flex: 1; word-wrap: break-word; overflow-wrap: break-word; }
+        .badge { flex-shrink: 0; font-size: 11px; font-weight: 700; color: #FFF; padding: 3px 8px; border-radius: 6px; margin-right: 10px; min-width: 28px; text-align: center; letter-spacing: 0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .badge.eat { background: var(--m-red); } .badge.play { background: var(--m-green); } .badge.shop { background: var(--m-tan); color: #444; } .badge.wear { background: var(--m-blue); } .badge.move { background: var(--m-grey); color: #FFF; } .badge.stay { background: #8C8C8C; }
+
+        .card.game-card { background: linear-gradient(135deg, var(--glass-bg), rgba(125, 138, 147, 0.1)); border-left: 4px solid var(--m-blue); }
+        .game-header { font-size: 11px; color: var(--m-blue); letter-spacing: 1px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+        .game-title { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+        .analysis-box { background: var(--highlight-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid rgba(184, 120, 120, 0.2); }
+        .analysis-title { font-size: 11px; color: var(--m-red); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 4px; letter-spacing: 1px; }
+        .analysis-text { font-size: 13px; color: var(--text-sub); line-height: 1.6; text-align: justify; font-weight: 400; }
+        .analysis-box ol { padding-left: 18px; margin: 4px 0; }
+        .analysis-box li { margin-bottom: 3px; font-size: 13px; color: var(--text-sub); }
+
+        .nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; box-sizing: border-box; background: rgba(125, 138, 147, 0.15); color: var(--m-blue); font-weight: 700; font-size: 14px; padding: 10px; border-radius: 12px; text-decoration: none; margin-top: 12px; border: 1px solid var(--glass-border); transition: all 0.2s; }
+        .nav-btn:active { background: rgba(125, 138, 147, 0.3); }
+
+        /* Tools */
+        .calc-container { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+        .calc-row { display: flex; flex-direction: column; gap: 5px; }
+        .calc-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .calc-input-wrapper { position: relative; }
+        .calc-input { width: 100%; box-sizing: border-box; background: var(--input-bg); border: 2px solid transparent; border-radius: 16px; padding: 15px 15px 15px 50px; font-size: 28px; font-weight: 700; color: var(--text-main); font-family: var(--font-serif); outline: none; transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+        .calc-input:focus { border-color: var(--m-blue); background: var(--glass-bg); }
+        .currency-flag { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 24px; }
+        .rate-display { text-align: center; font-size: 13px; color: var(--text-sub); margin-top: 5px; font-weight: 500; }
+        .rate-display span { color: var(--m-red); font-weight: 700; }
+        .rate-source { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        
+        .add-btn, .reset-btn { position: relative; top: -2px; font-size: 12px; color: #FFF; background: var(--m-red); border: none; cursor: pointer; padding: 4px 14px; font-weight: 700; border-radius: 15px; box-shadow: 0 2px 5px rgba(184,120,120,0.4); transition: transform 0.1s; }
+        .add-btn:active, .reset-btn:active { transform: scale(0.95); }
+        .reset-btn { position: absolute; right: 0; top: -2px; padding: 6px 16px; border-radius: 20px; box-shadow: 0 3px 8px rgba(184,120,120,0.5); letter-spacing: 1px; }
+        .chart-btn { position: relative; top: -2px; font-size: 12px; color: #FFF; background: var(--m-blue); border: none; cursor: pointer; padding: 4px 14px; font-weight: 700; border-radius: 15px; box-shadow: 0 2px 5px rgba(125,138,147,0.4); margin-right: 5px; transition: transform 0.1s; }
+        .chart-btn:active { transform: scale(0.95); }
+
+        /* Packing Table */
+        .packing-table { width: 100%; border-collapse: collapse; margin-top: 5px; table-layout: fixed; }
+        .packing-table th { color: var(--text-muted); font-size: 11px; text-align: left; padding: 5px; border-bottom: 2px solid rgba(125,138,147,0.2); font-weight: 700; }
+        .packing-table td { padding: 8px 5px; border-bottom: 1px solid rgba(125,138,147,0.1); vertical-align: top; }
+        .packing-check { width: 22px; height: 22px; accent-color: var(--m-blue); cursor: pointer; margin-top: 6px; }
+        .packing-input { width: 100%; border: none; background: transparent; font-family: var(--font-stack); font-size: 15px; color: var(--text-main); outline: none; padding: 4px 0; }
+        .packing-input.checked { text-decoration: line-through; opacity: 0.5; }
+        .qty-input { width: 35px; text-align: center; border: none; background: transparent; font-family: var(--font-stack); font-size: 15px; color: var(--text-main); border-bottom: 1px dashed var(--hr-color); }
+        .packing-del { color: var(--text-muted); background: none; border: none; font-size: 20px; padding: 0 5px; cursor: pointer; opacity: 0.5; }
+        .packing-del:hover { color: var(--m-red); opacity: 1; }
+        
+        .packing-textarea {
+            width: 100%; border: none; background: transparent;
+            font-family: var(--font-stack); font-size: 15px; color: var(--text-main);
+            outline: none; padding: 8px 0; resize: none; overflow: hidden;
+            min-height: 24px; line-height: 1.5; box-sizing: border-box; display: block;
+            word-break: break-word; white-space: pre-wrap;
+        }
+        .packing-textarea.checked { text-decoration: line-through; opacity: 0.5; }
+
+        /* Categorized Shopping List */
+        .shop-category { margin-bottom: 20px; border-radius: 12px; background: rgba(255,255,255,0.4); overflow: hidden; border: 1px solid rgba(125, 138, 147, 0.2); }
+        .shop-cat-header { background: rgba(125, 138, 147, 0.15); padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .shop-cat-title { font-weight: 800; color: var(--m-blue); font-size: 14px; border: none; background: transparent; outline: none; width: 70%; font-family: var(--font-stack); }
+        .shop-cat-actions { display: flex; gap: 5px; }
+        .shop-item-btn { font-size: 11px; background: var(--m-green); color: white; border: none; border-radius: 10px; padding: 2px 8px; cursor: pointer; }
+        .shop-cat-del { font-size: 16px; color: var(--text-muted); cursor: pointer; background: none; border: none; }
+        .shop-items-container { padding: 5px 10px 10px; }
+        
+        .link-badge { display: inline-block; background: var(--m-blue); color: white; border-radius: 12px; padding: 2px 8px; font-size: 11px; text-decoration: none; font-weight: bold; margin-right: 4px; }
+        .edit-link-btn { background: transparent; border: 1px solid rgba(125,138,147,0.4); color: var(--text-muted); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; }
+        
+        /* Expense Styles */
+        .expense-date-block { margin-bottom: 20px; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); overflow: hidden; }
+        .expense-header { background: rgba(125, 138, 147, 0.15); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .expense-date-input { border: none; background: transparent; font-weight: 800; color: var(--m-blue); font-size: 15px; font-family: var(--font-stack); outline: none; width: 40%; }
+        .expense-summary { font-size: 12px; font-weight: 700; color: var(--text-sub); background: rgba(255,255,255,0.5); padding: 2px 8px; border-radius: 10px; }
+        .expense-body { padding: 10px; }
+        .expense-row { display: flex; gap: 5px; margin-bottom: 8px; align-items: center; }
+        .expense-item-input { flex: 2; padding: 6px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 13px; width: 100%; outline: none; }
+        .expense-price-input { flex: 1; padding: 6px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 13px; width: 100%; outline: none; text-align: right; -moz-appearance: textfield; }
+        .expense-price-input::-webkit-outer-spin-button, .expense-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .expense-currency { width: 55px; padding: 6px 2px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 11px; outline: none; text-align: center; }
+        .expense-add-row { text-align: center; margin-top: 5px; }
+        .expense-item-btn { font-size: 11px; background: var(--m-tan); color: #444; border: none; border-radius: 10px; padding: 4px 12px; cursor: pointer; font-weight: 700; }
+        .expense-grand-total { font-size: 13px; color: var(--m-blue); font-weight: 700; margin-left: auto; margin-right: 10px; }
+        .expense-cat-select { width: 70px; padding: 6px 2px; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font-size: 11px; outline: none; text-align: center; }
+
+        /* Chart Modal with Bouncy Effect */
+        .chart-modal {
+            display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;
+            backdrop-filter: blur(5px);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .chart-modal.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+        .chart-content {
+            background: var(--bg-base); width: 90%; max-width: 400px;
+            padding: 20px; border-radius: 20px; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--glass-border);
+            transform: scale(0.8); opacity: 0;
+            transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+        }
+        .chart-modal.active .chart-content {
+            transform: scale(1); opacity: 1;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease-out;
+        }
+
+        .close-chart { position: absolute; top: 10px; right: 15px; font-size: 24px; color: var(--text-muted); cursor: pointer; background: none; border: none; }
+        .chart-container-box { height: 280px; width: 100%; display: flex; justify-content: center; }
+
+        /* WBC Table */
+        .wbc-table-container { border-radius: var(--radius-m); box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .wbc-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--table-bg); table-layout: fixed; }
+        .wbc-table th:first-child, .wbc-table td:first-child { width: 45px; background: var(--m-blue); color: white; font-weight: 700; padding: 12px 5px; text-align: center; white-space: nowrap; }
+        .wbc-table td:first-child { background: transparent; color: var(--text-main); }
+        .wbc-table th:nth-child(2), .wbc-table td:nth-child(2) { padding: 14px 12px; text-align: left; white-space: normal; word-wrap: break-word; }
+        .wbc-table th:nth-child(2) { background: var(--m-blue); color: white; }
+        .wbc-table th:nth-child(3), .wbc-table td:nth-child(3) { width: 50px; padding: 12px 5px; text-align: center; white-space: nowrap; }
+        .wbc-table th:nth-child(3) { background: var(--m-blue); color: white; }
+        .wbc-table tr:last-child td { border-bottom: none; }
+        .wbc-table tr:nth-child(even) { background-color: var(--table-row-hover); }
+        .tpe-highlight { background-color: var(--highlight-bg) !important; }
+        .point-text { display: block; margin-top: 6px; font-size: 13px; color: var(--m-red); font-weight: 500; line-height: 1.5; }
+        .team-name { font-weight: 800; font-size: 18px; color: var(--text-main); display: block; line-height: 1.4; margin-bottom: 2px; }
+        .pool-teams { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--text-sub); line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="sync-container">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span class="sync-text" id="sync-text">連線中...</span>
+    </div>
+
+    <div id="chart-modal" class="chart-modal" onclick="if(event.target === this) closeChart()">
+        <div class="chart-content">
+            <button class="close-chart" onclick="closeChart()">×</button>
+            <h3 style="margin:0 0 15px; text-align:center; color:var(--m-blue);">消費統計 (TWD)</h3>
+            <div class="chart-container-box">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <header class="ukiyo-header">
+        <div class="sun-ball"></div>
+        <div class="wave-pattern"></div>
+        <div class="header-content">
+            <div class="gold-medal">
+                <span class="gm-text-main">TEAM</span>
+                <span class="gm-text-sub">TAIWAN</span>
+            </div>
+            <h1 class="ukiyo-title">TOKYO</h1>
+            <div class="ukiyo-year">WBC 2026</div>
+            <div class="decor-line"></div>
+        </div>
+    </header>
+
+    <div id="sub-nav-itinerary" class="sub-nav-wrapper active">
+        <div class="sub-tabs-container">
+            <button class="sub-tab-btn active" data-tab="d1" onclick="showSubTab('d1', this)">3/5 (四)</button>
+            <button class="sub-tab-btn" data-tab="d2" onclick="showSubTab('d2', this)">3/6 (五)</button>
+            <button class="sub-tab-btn" data-tab="d3" onclick="showSubTab('d3', this)">3/7 (六)</button>
+            <button class="sub-tab-btn" data-tab="d4" onclick="showSubTab('d4', this)">3/8 (日)</button>
+            <button class="sub-tab-btn" data-tab="d5" onclick="showSubTab('d5', this)">3/9 (一)</button>
+        </div>
+    </div>
+
+    <div id="sub-nav-tools" class="sub-nav-wrapper">
+        <div class="sub-tabs-container" style="justify-content: center;">
+            <button class="sub-tab-btn active" onclick="showSubTab('shop', this)">必買清單</button>
+            <button class="sub-tab-btn" onclick="showSubTab('expenses', this)">記帳</button>
+            <button class="sub-tab-btn" onclick="showSubTab('packing', this)">行李清單</button>
+            <button class="sub-tab-btn" onclick="showSubTab('calc', this)">匯率換算</button>
+        </div>
+    </div>
+
+    <div id="view-itinerary" class="view-section active">
+        <div class="flight-widget">
+            <div>
+                <div class="flight-label">去程 (3/5)</div>
+                <div class="flight-val">BR190 <span class="term-tag">T1</span></div>
+                <div style="color:var(--text-muted); font-size:13px; font-weight:500;">16:30 TSA</div>
+            </div>
+            <div class="flight-icon">✈</div>
+            <div style="text-align:right;">
+                <div class="flight-label">回程 (3/9)</div>
+                <div class="flight-val">BR189 <span class="term-tag">T3</span></div>
+                <div style="color:var(--text-muted); font-size:13px; font-weight:500;">10:25 HND</div>
+            </div>
+        </div>
+
+        <div class="slider-viewport" id="itinerary-slider-view">
+            <div class="slider-track" id="itinerary-track">
+                
+                <div id="d1" class="day-content">
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">20:20</div></div>
+                        <div class="card">
+                            <div class="card-title">羽田機場 (HND)</div>
+                            <div class="analysis-box">
+                                <span class="analysis-title">🇯🇵 入境通關指南</span>
+                                <ol>
+                                    <li><strong>檢疫</strong>：依指示前進。</li>
+                                    <li><strong>入國審查</strong>：出示護照與 VJW QR Code。</li>
+                                    <li><strong>提取行李</strong>：確認航班行李轉盤。</li>
+                                    <li><strong>稅關申報</strong>：掃描 VJW 申報 QR Code。</li>
+                                </ol>
+                            </div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge move">行</span>出關後依指標搭乘「京急線」往橫濱。</div>
+                            </div>
+                            <div class="action-row">
+                                <a href="https://vjw-lp.digital.go.jp/en/" target="_blank" class="nav-btn">🔗 Visit Japan Web</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=關內站" target="_blank" class="nav-btn">📍 導航至 關內站</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">22:00</div></div>
+                        <div class="card">
+                            <div class="card-title">橫濱關內 (Base)</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge stay">住</span>抵達朋友家安置行李。</div>
+                                <div class="info-row"><span class="badge eat">食</span>宵夜：伊勢佐木町「一蘭」或「三田製麵所」。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="d2" class="day-content">
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:00</div></div>
+                        <div class="card">
+                            <div class="card-title">橫須賀軍港之旅</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge move">行</span>搭乘京急線至「橫須賀中央站」或 JR 至「橫須賀站」。</div>
+                                <div class="info-row"><span class="badge play">樂</span>三笠公園參觀世界三大紀念艦「三笠號」。</div>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=三笠公園" target="_blank" class="nav-btn">📍 導航 三笠公園</a>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">13:00</div></div>
+                        <div class="card">
+                            <div class="card-title">海軍咖哩 & 溝板通</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge eat">食</span>品嚐道地「橫須賀海軍咖哩」或「海軍漢堡」。</div>
+                                <div class="info-row"><span class="badge play">樂</span>漫步 Dobuita Street，感受濃厚美式風情，選購 Sukajan 刺繡外套。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">16:00</div></div>
+                        <div class="card">
+                            <div class="card-title">橫濱站前大採購</div>
+                            <div class="info-grid">
+                                <div class="info-row">
+                                    <span class="badge shop">買</span>
+                                    <span class="info-text"><strong>Bic Camera</strong>：橫濱站西口店，採購電器 3C。</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="badge shop">買</span>
+                                    <span class="info-text"><strong>無印良品</strong>：相鐵 JOINUS 或 NEWoMan 橫濱店。</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="badge shop">買</span>
+                                    <span class="info-text"><strong>藥妝店</strong>：松本清、SunDrug 補貨。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">18:30</div></div>
+                        <div class="card">
+                            <div class="card-title">返回住所 (備戰)</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge move">行</span>帶著戰利品返回橫濱關內住所。</div>
+                                <div class="info-row"><span class="badge eat">食</span>沿途採買晚餐與應援酒水。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">19:00</div></div>
+                        <div class="card game-card">
+                            <div class="game-header">Pool C • Game 1 (Online Streaming)</div>
+                            <div class="card-title" style="color:var(--text-main);">🇹🇼 TPE vs 🇯🇵 JPN</div>
+                            <div class="analysis-box">
+                                <span class="analysis-title">📺 住所線上應援</span>
+                                <span class="analysis-text">雖然未進場，但在住所舒適地觀看直播，不用人擠人，更能專注於每一個精彩好球！</span>
+                            </div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge wear">衣</span>換上舒適居家服，披上中華隊毛巾！</div>
+                                <div class="info-row"><span class="badge eat">食</span>享用剛買好的豐盛晚餐與飲料。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="d3" class="day-content">
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:00</div></div>
+                        <div class="card">
+                            <div class="card-title">早晨移動</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge move">行</span>午場比賽需早起。建議 10:00 前抵達水道橋。</div>
+                                <div class="info-row"><span class="badge eat">食</span>早餐：便利商店飯糰。</div>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=東京巨蛋" target="_blank" class="nav-btn">📍 導航 東京巨蛋</a>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">12:00</div></div>
+                        <div class="card game-card">
+                            <div class="game-header">Pool C • Game 2</div>
+                            <div class="card-title" style="color:var(--text-main);">🇨🇿 CZE vs 🇹🇼 TPE</div>
+                            <div class="analysis-box">
+                                <span class="analysis-title">⚾ 戰情短評</span>
+                                <span class="analysis-text">斜槓鬥士 vs 職業菁英。捷克隊以「平日上班、假日打球」的熱血故事聞名，球風穩健且鬥志高昂。中華隊需穩紮穩打，避免被爆冷，這是搶下晉級門票的必勝之戰。</span>
+                            </div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge wear">衣</span>巨蛋內有空調，建議洋蔥式穿搭。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">16:30</div></div>
+                        <div class="card">
+                            <div class="card-title">丸七 深川不動店 & 橫濱逛街</div>
+                            <div class="info-grid">
+                                <div class="info-row">
+                                    <span class="badge eat">食</span>
+                                    <span class="info-text">賽後前往門前仲町，品嚐超厚切夢幻炸豬排「とんかつ丸七 深川不動店」！</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="badge shop">買</span>
+                                    <span class="info-text">飽餐一頓後，搭車返回橫濱站周邊商圈，享受悠閒的逛街採購時光。</span>
+                                </div>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=とんかつ丸七+深川不動店" target="_blank" class="nav-btn">📍 導航 丸七 豬排</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="d4" class="day-content">
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">08:30</div></div>
+                        <div class="card">
+                            <div class="card-title">淺草寺參拜</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge play">樂</span>早起前往淺草雷門，避開人潮，參拜觀音祈求中華隊必勝。</div>
+                                <div class="info-row"><span class="badge move">行</span>參拜後搭乘銀座線/丸之內線前往東京巨蛋。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot" style="background:var(--m-red); border-color:var(--m-red);"></div><div class="time-text" style="color:var(--m-red);">12:00</div></div>
+                        <div class="card game-card">
+                            <div class="game-header">Pool C • Game 3</div>
+                            <div class="card-title" style="color:var(--text-main);">🇰🇷 KOR vs 🇹🇼 TPE</div>
+                            <div class="analysis-box">
+                                <span class="analysis-title">⚾ 戰情短評</span>
+                                <span class="analysis-text">宿命對決！攸關分組晉級的最關鍵戰役。氣氛將比日韓戰更為緊繃，請準備好最強火力！</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">18:00</div></div>
+                        <div class="card">
+                            <div class="card-title">ALEGRIA 慶功宴</div>
+                            <div class="info-grid">
+                                <div class="info-row">
+                                    <span class="badge eat">食</span>
+                                    <span class="info-text">賽後移動回橫濱，於 <strong>ALEGRIA Yokohama (橫濱店)</strong> 享用 20 種巴西烤肉吃到飽與啤酒，大口吃肉慶祝勝利！</span>
+                                </div>
+                                <div class="info-row"><span class="badge play">樂</span>位於橫濱站西口，交通便利。</div>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=ALEGRIA+Yokohama" target="_blank" class="nav-btn">📍 導航 ALEGRIA 橫濱</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="d5" class="day-content">
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">07:00</div></div>
+                        <div class="card">
+                            <div class="card-title">前往羽田機場</div>
+                            <div class="analysis-box">
+                                <span class="analysis-title">✈️ 出境離日流程</span>
+                                <ol>
+                                    <li><strong>報到</strong>: 3F 出發大廳。</li>
+                                    <li><strong>安檢</strong>: 取出筆電液體。</li>
+                                    <li><strong>出境</strong>: 使用 Face Express 或人工。</li>
+                                </ol>
+                            </div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge move">行</span>上班日電車擁擠，務必 07:00 出發。</div>
+                                <div class="info-row"><span class="badge stay">住</span>整理行李，感謝朋友招待。</div>
+                            </div>
+                            <a href="https://www.keikyu.co.jp/" target="_blank" class="nav-btn">📍 時刻表 (日文官網)</a>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-col"><div class="diamond-dot"></div><div class="time-text">10:25</div></div>
+                        <div class="card">
+                            <div class="card-title">BR189 返台</div>
+                            <div class="info-grid">
+                                <div class="info-row"><span class="badge shop">買</span>最後衝刺：機場免稅店。</div>
+                                <div class="info-row"><span class="badge move">家</span>預計 13:25 抵達台北松山。</div>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=羽田空港" target="_blank" class="nav-btn">📍 導航 羽田機場</a>
+                        </div>
+                    </div>
+                </div>
+            </div> </div> </div>
+
+    <div id="view-tools" class="view-section">
+        
+        <div id="shop" class="day-content active">
+            <div class="card" style="margin-left:0;">
+                <div class="card-title" style="position:relative;">
+                    必買清單 🛍️
+                    <button class="add-btn" onclick="addCategory()">+ 新增類別</button>
+                </div>
+                <div id="shopping-container" style="margin-top:15px;">
+                    </div>
+            </div>
+        </div>
+
+        <div id="expenses" class="day-content">
+            <div class="card" style="margin-left:0;">
+                <div class="card-title" style="position:relative;">
+                    記帳本 💰
+                    <span id="expense-grand-total" class="expense-grand-total">Total: ¥0 | $0</span>
+                    <button class="chart-btn" onclick="openChart()">📊 統計分析</button>
+                </div>
+                <div id="expense-container" style="margin-top:15px;">
+                    </div>
+            </div>
+        </div>
+
+        <div id="packing" class="day-content">
+            <div class="card" style="margin-left:0;">
+                <div class="card-title" style="position:relative;">
+                    行李清單 🧳
+                    <button class="add-btn" onclick="addPackingItem()">+ 新增</button>
+                </div>
+                <div style="margin-top:10px;">
+                    <table class="packing-table">
+                        <thead>
+                            <tr style="color:var(--text-muted); font-size:11px; border-bottom:2px solid rgba(125,138,147,0.2);">
+                                <th style="width:30px; text-align:center;">✓</th>
+                                <th style="text-align:left; padding-left:5px;">項目</th>
+                                <th style="width:40px; text-align:center;">數量</th>
+                                <th style="width:30px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="packing-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="calc" class="day-content">
+            <div class="card" style="margin-left:0;">
+                <div class="card-title" style="position:relative;">
+                    匯率換算 💱
+                    <button class="reset-btn" onclick="resetCalc()">↺ 重設</button>
+                </div>
+                <div class="analysis-box" style="margin-bottom:20px;">
+                    <span class="analysis-text">匯率來源：<strong>台灣銀行 (現金賣出)</strong><br>資料直接抓取自台銀官方牌告，不經交叉換算，最符合旅遊現鈔兌換需求。</span>
+                </div>
+                <div class="calc-container">
+                    <div class="calc-row">
+                        <span class="calc-label">JPY 日幣</span>
+                        <div class="calc-input-wrapper">
+                            <span class="currency-flag">🇯🇵</span>
+                            <input type="number" id="input-jpy" class="calc-input" placeholder="0">
+                        </div>
+                    </div>
+                    <div style="text-align:center; color:var(--m-blue); font-size:20px;">⇅</div>
+                    <div class="calc-row">
+                        <span class="calc-label">TWD 台幣</span>
+                        <div class="calc-input-wrapper">
+                            <span class="currency-flag">🇹🇼</span>
+                            <input type="number" id="input-twd" class="calc-input" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="rate-display">目前匯率: 1 JPY ≈ <span id="rate-val">...</span> TWD</div>
+                    <div id="rate-source" class="rate-source">資料來源: 載入中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-wbc" class="view-section">
+        <div style="padding: 10px 20px 20px;">
+            <div class="card" style="margin-left:0; margin-top:20px;">
+                <div class="card-title">
+                    Pool C (Tokyo)
+                    <span class="pool-teams">🇹🇼 台灣・🇯🇵 日本・🇰🇷 韓國・🇦🇺 澳洲・🇨🇿 捷克</span>
+                </div>
+                <div class="wbc-table-container">
+                    <table class="wbc-table">
+                        <thead>
+                            <tr><th>Date</th><th>Matchup & Key Point</th><th>Time</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>3/5</td><td><span class="team-name">🇦🇺 AUS vs 🇹🇼 TPE</span><span class="point-text">首戰即決戰！澳洲近年長打實力大增，且擁有多位美職體系新秀。中華隊需靠靈活調度與戰術搶下開門紅。</span></td><td>12:00</td></tr>
+                            <tr><td>3/5</td><td><span class="team-name">🇰🇷 KOR vs 🇨🇿 CZE</span><span class="point-text">韓國隊上屆爆冷出局的陰影猶在，此戰勢必精銳盡出以求穩住陣腳。</span></td><td>19:00</td></tr>
+                            <tr><td>3/6</td><td><span class="team-name">🇨🇿 CZE vs 🇦🇺 AUS</span><span class="point-text">歐洲與大洋洲的球風碰撞。捷克隊的團隊默契極佳，對抗澳洲隊的美式強力棒球。</span></td><td>12:00</td></tr>
+                            <tr class="tpe-highlight"><td>3/6</td><td><span class="team-name" style="color:var(--m-blue);">🇹🇼 TPE vs 🇯🇵 JPN</span><span class="point-text">萬眾矚目！台灣黃金打線挑戰日本「侍Japan」全明星陣容。無論勝負都是最難忘的時刻。</span></td><td>19:00</td></tr>
+                            <tr class="tpe-highlight"><td>3/7</td><td><span class="team-name" style="color:var(--m-blue);">🇨🇿 CZE vs 🇹🇼 TPE</span><span class="point-text">絕對不能輕敵！捷克投手的球速雖不快，但怪異的出手點容易讓打者熄火。這是累積淨勝分的關鍵戰。</span></td><td>12:00</td></tr>
+                            <tr><td>3/7</td><td><span class="team-name">🇰🇷 KOR vs 🇯🇵 JPN</span><span class="point-text">亞洲棒球最高殿堂的「世仇對決」！東京巨蛋將化身為沸騰的壓力鍋。</span></td><td>19:00</td></tr>
+                            <tr class="tpe-highlight"><td>3/8</td><td><span class="team-name" style="color:var(--m-blue);">🇰🇷 KOR vs 🇹🇼 TPE</span><span class="point-text">宿命復仇戰！這場比賽極高機率決定誰能以分組第二晉級。請準備好最強的應援火力。</span></td><td>12:00</td></tr>
+                            <tr><td>3/8</td><td><span class="team-name">🇦🇺 AUS vs 🇯🇵 JPN</span><span class="point-text">澳洲若能咬住比分，將有機會製造本屆賽事最大冷門。</span></td><td>19:00</td></tr>
+                            <tr><td>3/9</td><td><span class="team-name">🇦🇺 AUS vs 🇰🇷 KOR</span><span class="point-text">小組賽尾聲的關鍵戰役。若戰況膠著，此戰可能成為「驟死賽」。</span></td><td>19:00</td></tr>
+                            <tr><td>3/10</td><td><span class="team-name">🇯🇵 JPN vs 🇨🇿 CZE</span><span class="point-text">充滿敬意的友誼之戰，預計將是一場氣氛溫馨的比賽。</span></td><td>19:00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchMainView('itinerary', this)">
+            <span class="nav-icon">📅</span>
+            <span>行程</span>
+        </div>
+        <div class="nav-item" onclick="switchMainView('wbc', this)">
+            <span class="nav-icon">⚾</span>
+            <span>戰情</span>
+        </div>
+        <div class="nav-item" onclick="switchMainView('tools', this)">
+            <span class="nav-icon">🧰</span>
+            <span>工具</span>
+        </div>
+    </div>
+
+    <script>
+        // --- Cloud Integration ---
+        const API_KEY = "$2a$10$ZlTu6LnI34CcBg2pLHujRucoqxSgwivLsQcsdpnLOwhz/q8QWBWQO";
+        const BIN_ID = "697a0edbd0ea881f408d4ed5";
+        let debounceTimer;
+        let countdownInterval;
+        let timeLeft = 10;
+
+        function updateSyncStatus(status, text) {
+            const dot = document.getElementById('sync-dot');
+            const txt = document.getElementById('sync-text');
+            dot.className = 'sync-dot ' + status;
+            txt.innerText = text;
+        }
+
+        function refreshAllTextareas() {
+            setTimeout(() => {
+                document.querySelectorAll('.packing-textarea').forEach(el => autoResize(el));
+            }, 50);
+        }
+
+        async function syncFromCloud() {
+            updateSyncStatus('working', '同步中...');
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                if(res.ok) {
+                    const json = await res.json();
+                    const data = json.record;
+                    if(data.shoppingData) {
+                        shoppingData = data.shoppingData;
+                        renderShoppingList();
+                    }
+                    if(data.packing) {
+                        packingData = data.packing;
+                        renderPackingList();
+                    }
+                    if(data.expenses) {
+                        expenseData = data.expenses;
+                        renderExpenseList();
+                    }
+                    updateSyncStatus('active', '已同步');
+                } else {
+                    updateSyncStatus('error', '同步失敗');
+                }
+            } catch(e) {
+                updateSyncStatus('error', '網路錯誤');
+            }
+        }
+
+        function triggerSyncToCloud() {
+            clearTimeout(debounceTimer);
+            clearInterval(countdownInterval);
+            timeLeft = 10;
+            updateSyncStatus('working', `等待上傳 (${timeLeft}s)...`);
+            
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                if(timeLeft > 0) {
+                    updateSyncStatus('working', `等待上傳 (${timeLeft}s)...`);
+                } else {
+                    clearInterval(countdownInterval);
+                    updateSyncStatus('working', '上傳中...');
+                }
+            }, 1000);
+
+            debounceTimer = setTimeout(async () => {
+                const data = {
+                    shoppingData: shoppingData,
+                    packing: packingData,
+                    expenses: expenseData
+                };
+                try {
+                    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+                        method: 'PUT',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': API_KEY 
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    if(res.ok) updateSyncStatus('active', '已同步');
+                    else updateSyncStatus('error', '上傳失敗');
+                } catch(e) { updateSyncStatus('error', '上傳錯誤'); }
+            }, 10000);
+        }
+
+        // --- Standard Logic ---
+        let currentRate = 0.215; 
+
+        function switchMainView(viewName, btn) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + viewName).classList.add('active');
+            
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.sub-nav-wrapper').forEach(el => el.classList.remove('active'));
+            if (viewName === 'itinerary') {
+                document.getElementById('sub-nav-itinerary').classList.add('active');
+                setTimeout(() => updateSliderHeight(document.querySelector('#sub-nav-itinerary .sub-tab-btn.active').getAttribute('data-tab')), 10);
+            } else if (viewName === 'tools') {
+                document.getElementById('sub-nav-tools').classList.add('active');
+                refreshAllTextareas();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSubTab(tabId, btn) {
+            const parentViewId = btn.closest('.sub-nav-wrapper').id;
+            
+            if (parentViewId === 'sub-nav-itinerary') {
+                const allBtns = document.querySelectorAll('#sub-nav-itinerary .sub-tab-btn');
+                allBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const index = parseInt(tabId.replace('d', '')) - 1;
+                document.getElementById('itinerary-track').style.transform = `translateX(-${index * 100}%)`;
+                updateSliderHeight(tabId);
+            } else {
+                const parentView = document.getElementById('view-tools');
+                btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                parentView.querySelectorAll('.day-content').forEach(c => {
+                    c.style.display = 'none';
+                    c.classList.remove('active', 'anim-up');
+                });
+                const target = document.getElementById(tabId);
+                target.style.display = 'block';
+                setTimeout(() => {
+                    target.classList.add('active', 'anim-up');
+                    if (tabId === 'shop') refreshAllTextareas();
+                }, 10);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateSliderHeight(tabId) {
+            const activeSlide = document.getElementById(tabId);
+            const track = document.getElementById('itinerary-track');
+            if(activeSlide && track) {
+                setTimeout(() => { track.style.height = activeSlide.offsetHeight + 'px'; }, 10);
+            }
+        }
+
+        let touchStartX = 0;
+        const itineraryView = document.getElementById('view-itinerary');
+        const days = ['d1', 'd2', 'd3', 'd4', 'd5'];
+        itineraryView.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+        itineraryView.addEventListener('touchend', e => { handleSwipe(touchStartX, e.changedTouches[0].screenX); }, {passive: true});
+
+        function handleSwipe(start, end) {
+            const diff = start - end;
+            const currentTab = document.querySelector('#sub-nav-itinerary .sub-tab-btn.active');
+            if (!currentTab) return;
+            const currentIndex = days.indexOf(currentTab.getAttribute('data-tab'));
+
+            if (Math.abs(diff) > 60) {
+                if (diff > 0 && currentIndex < days.length - 1) {
+                    showSubTab(days[currentIndex + 1], document.querySelector(`[data-tab="${days[currentIndex + 1]}"]`));
+                } else if (diff < 0 && currentIndex > 0) {
+                    showSubTab(days[currentIndex - 1], document.querySelector(`[data-tab="${days[currentIndex - 1]}"]`));
+                }
+            }
+        }
+
+        // --- Categorized Shopping List Logic ---
+        let shoppingData = JSON.parse(localStorage.getItem('wbc_shopping_v2')) || [
+            { 
+                id: 1, 
+                name: '藥妝 💊', 
+                items: [
+                    { id: 11, text: 'EVE 止痛藥', checked: false },
+                    { id: 12, text: '合利他命', checked: false }
+                ] 
+            },
+            {
+                id: 2,
+                name: 'Uniqlo 👕',
+                items: [
+                    { id: 21, text: '發熱衣', checked: false }
+                ]
+            }
+        ];
+
+        function renderShoppingList() {
+            const container = document.getElementById('shopping-container');
+            container.innerHTML = '';
+            
+            shoppingData.forEach((cat, catIndex) => {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'shop-category';
+                const header = document.createElement('div');
+                header.className = 'shop-cat-header';
+                header.innerHTML = `
+                    <input class="shop-cat-title" value="${cat.name}" oninput="updateCatName(${catIndex}, this.value)">
+                    <div class="shop-cat-actions">
+                        <button class="shop-cat-del" onclick="deleteCategory(${catIndex})">×</button>
+                    </div>
+                `;
+                catDiv.appendChild(header);
+
+                const tableContainer = document.createElement('div');
+                tableContainer.className = 'shop-items-container';
+                const table = document.createElement('table');
+                table.className = 'packing-table';
+                
+                cat.items.forEach((item, itemIndex) => {
+                    const tr = document.createElement('tr');
+                    let linkHtml = '';
+                    if (item.isEditingLink || !item.link) {
+                        linkHtml = `<input type="text" class="packing-input" placeholder="貼上網址..." 
+                                    value="${item.link || ''}" 
+                                    onblur="saveShopLink(${catIndex}, ${itemIndex}, this.value)"
+                                    onkeydown="if(event.key==='Enter') this.blur()" style="font-size:12px; color:var(--m-blue);">`;
+                    } else {
+                        linkHtml = `<a href="${item.link}" target="_blank" class="link-badge">🔗</a>
+                                    <button class="edit-link-btn" onclick="enableLinkEdit(${catIndex}, ${itemIndex})">✎</button>`;
+                    }
+
+                    tr.innerHTML = `
+                        <td style="width:30px; text-align:center;">
+                            <input type="checkbox" class="packing-check" ${item.checked ? 'checked' : ''} onchange="toggleShopCheck(${catIndex}, ${itemIndex})">
+                        </td>
+                        <td>
+                            <textarea class="packing-textarea ${item.checked ? 'checked' : ''}" rows="1" oninput="autoResize(this); updateShopItem(${catIndex}, ${itemIndex}, this.value)">${item.text}</textarea>
+                        </td>
+                        <td style="width:90px; text-align:center;">
+                            ${linkHtml}
+                        </td>
+                        <td style="width:30px; text-align:center;">
+                            <button class="packing-del" onclick="deleteShopItem(${catIndex}, ${itemIndex})">×</button>
+                        </td>
+                    `;
+                    table.appendChild(tr);
+                });
+                
+                const addRow = document.createElement('div');
+                addRow.style.padding = "5px 0";
+                addRow.style.textAlign = "center";
+                addRow.innerHTML = `<button class="shop-item-btn" onclick="addShopItemToCategory(${catIndex})">+ 新增項目</button>`;
+                
+                tableContainer.appendChild(table);
+                tableContainer.appendChild(addRow);
+                catDiv.appendChild(tableContainer);
+                container.appendChild(catDiv);
+            });
+            
+            refreshAllTextareas();
+            localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData));
+        }
+        
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = (el.scrollHeight + 2) + 'px';
+        }
+
+        function addCategory() {
+            shoppingData.push({ id: Date.now(), name: '新類別 (點擊修改)', items: [] });
+            renderShoppingList(); triggerSyncToCloud();
+        }
+        
+        function deleteCategory(index) { if(confirm('確定刪除此類別？')) { shoppingData.splice(index, 1); renderShoppingList(); triggerSyncToCloud(); } }
+        function updateCatName(index, val) { shoppingData[index].name = val; localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData)); triggerSyncToCloud(); }
+        function addShopItemToCategory(catIndex) { shoppingData[catIndex].items.push({ id: Date.now(), text: '', checked: false }); renderShoppingList(); triggerSyncToCloud(); }
+        function deleteShopItem(catIndex, itemIndex) { shoppingData[catIndex].items.splice(itemIndex, 1); renderShoppingList(); triggerSyncToCloud(); }
+        function toggleShopCheck(catIndex, itemIndex) { shoppingData[catIndex].items[itemIndex].checked = !shoppingData[catIndex].items[itemIndex].checked; renderShoppingList(); triggerSyncToCloud(); }
+        function updateShopItem(catIndex, itemIndex, val) { shoppingData[catIndex].items[itemIndex].text = val; localStorage.setItem('wbc_shopping_v2', JSON.stringify(shoppingData)); triggerSyncToCloud(); }
+
+        function saveShopLink(cIdx, iIdx, val) {
+            shoppingData[cIdx].items[iIdx].link = val;
+            shoppingData[cIdx].items[iIdx].isEditingLink = false;
+            renderShoppingList(); triggerSyncToCloud();
+        }
+        function enableLinkEdit(cIdx, iIdx) {
+            shoppingData[cIdx].items[iIdx].isEditingLink = true;
+            renderShoppingList();
+        }
+
+        // --- EXPENSE TRACKER LOGIC ---
+        const defaultExpenses = [
+            { id: 1, dateTitle: 'Day 1 (3/5)', items: [] },
+            { id: 2, dateTitle: 'Day 2 (3/6)', items: [] },
+            { id: 3, dateTitle: 'Day 3 (3/7)', items: [] },
+            { id: 4, dateTitle: 'Day 4 (3/8)', items: [] },
+            { id: 5, dateTitle: 'Day 5 (3/9)', items: [] }
+        ];
+
+        let expenseData = JSON.parse(localStorage.getItem('wbc_expense_v1')) || JSON.parse(JSON.stringify(defaultExpenses));
+        let expenseChart = null; 
+
+        function initChart() {
+            const ctx = document.getElementById('expenseChart').getContext('2d');
+            expenseChart = new Chart(ctx, {
+                type: 'doughnut',
+                plugins: [ChartDataLabels],
+                data: {
+                    labels: ['餐飲', '購物', '交通', '伴手禮'],
+                    datasets: [{
+                        data: [0, 0, 0, 0],
+                        backgroundColor: [
+                            '#B87878', // Red (Eat)
+                            '#D6C6B0', // Tan (Shop)
+                            '#7D8A93', // Blue (Transport)
+                            '#9EAFA2'  // Green (Gift)
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+                        datalabels: {
+                            color: '#fff',
+                            font: { weight: 'bold', size: 12 },
+                            formatter: (value, ctx) => {
+                                let sum = 0;
+                                let dataArr = ctx.chart.data.datasets[0].data;
+                                dataArr.map(data => { sum += data; });
+                                if (sum === 0) return '';
+                                let percentage = (value * 100 / sum).toFixed(0) + "%";
+                                return value > 0 ? percentage : '';
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function openChart() {
+            document.getElementById('chart-modal').classList.add('active');
+            updateChart(); 
+        }
+        
+        function closeChart() {
+            document.getElementById('chart-modal').classList.remove('active');
+        }
+
+        function updateChart() {
+            if(!expenseChart) return;
+            
+            let totals = { 'food': 0, 'shop': 0, 'transport': 0, 'gift': 0 };
+            
+            expenseData.forEach(date => {
+                date.items.forEach(item => {
+                    let price = parseFloat(item.price) || 0;
+                    if(item.curr === 'JPY') price = price * currentRate;
+                    let cat = item.cat || 'food'; 
+                    if(totals[cat] !== undefined) totals[cat] += price;
+                });
+            });
+
+            expenseChart.data.datasets[0].data = [
+                totals['food'], totals['shop'], totals['transport'], totals['gift']
+            ];
+            expenseChart.update();
+        }
+
+        function renderExpenseList() {
+            const container = document.getElementById('expense-container');
+            const grandTotalEl = document.getElementById('expense-grand-total');
+            container.innerHTML = '';
+            
+            let grandJPY = 0;
+            let grandTWD = 0;
+
+            expenseData.forEach((dateBlock, dIndex) => {
+                let subJPY = 0;
+                let subTWD = 0;
+                dateBlock.items.forEach(item => {
+                    let p = parseFloat(item.price);
+                    if(isNaN(p)) p = 0;
+                    if(item.curr === 'JPY') subJPY += p; else subTWD += p;
+                });
+                grandJPY += subJPY;
+                grandTWD += subTWD;
+
+                const block = document.createElement('div');
+                block.className = 'expense-date-block';
+                
+                block.innerHTML = `
+                    <div class="expense-header">
+                        <input class="expense-date-input" value="${dateBlock.dateTitle}" oninput="updateExpTitle(${dIndex}, this.value)">
+                        <span class="expense-summary" id="exp-total-${dIndex}">¥ ${subJPY} | $ ${subTWD}</span>
+                    </div>
+                    <div class="expense-body" id="exp-body-${dIndex}">
+                        </div>
+                    <div class="expense-add-row">
+                        <button class="expense-item-btn" onclick="addExpItem(${dIndex})">+ 新增消費</button>
+                    </div>
+                `;
+
+                const body = block.querySelector(`#exp-body-${dIndex}`);
+                dateBlock.items.forEach((item, iIndex) => {
+                    const row = document.createElement('div');
+                    row.className = 'expense-row';
+                    const catSelect = `
+                        <select class="expense-cat-select" onchange="updateExpItem(${dIndex}, ${iIndex}, 'cat', this.value)">
+                            <option value="food" ${item.cat === 'food' ? 'selected' : ''}>餐飲</option>
+                            <option value="shop" ${item.cat === 'shop' ? 'selected' : ''}>購物</option>
+                            <option value="transport" ${item.cat === 'transport' ? 'selected' : ''}>交通</option>
+                            <option value="gift" ${item.cat === 'gift' ? 'selected' : ''}>伴手禮</option>
+                        </select>
+                    `;
+
+                    row.innerHTML = `
+                        <input class="expense-item-input" placeholder="項目" value="${item.name}" oninput="updateExpItem(${dIndex}, ${iIndex}, 'name', this.value)">
+                        ${catSelect}
+                        <input type="number" class="expense-price-input" placeholder="0" value="${item.price}" oninput="updateExpItem(${dIndex}, ${iIndex}, 'price', this.value)">
+                        <select class="expense-currency" onchange="updateExpItem(${dIndex}, ${iIndex}, 'curr', this.value)">
+                            <option value="JPY" ${item.curr === 'JPY' ? 'selected' : ''}>JPY</option>
+                            <option value="TWD" ${item.curr === 'TWD' ? 'selected' : ''}>TWD</option>
+                        </select>
+                        <button class="shop-cat-del" style="font-size:18px;" onclick="deleteExpItem(${dIndex}, ${iIndex})">×</button>
+                    `;
+                    body.appendChild(row);
+                });
+                container.appendChild(block);
+            });
+            
+            if(grandTotalEl) grandTotalEl.innerText = `Total: ¥ ${grandJPY} | $ ${grandTWD}`;
+            localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData));
+        }
+
+        function recalculateTotals() {
+            let grandJPY = 0;
+            let grandTWD = 0;
+            expenseData.forEach((block, dIdx) => {
+                let subJPY = 0;
+                let subTWD = 0;
+                block.items.forEach(item => {
+                    let p = parseFloat(item.price);
+                    if(isNaN(p)) p = 0;
+                    if(item.curr === 'JPY') subJPY += p;
+                    else subTWD += p;
+                });
+                const subEl = document.getElementById(`exp-total-${dIdx}`);
+                if(subEl) subEl.innerText = `¥ ${subJPY} | $ ${subTWD}`;
+                grandJPY += subJPY; grandTWD += subTWD;
+            });
+            const grandEl = document.getElementById('expense-grand-total');
+            if(grandEl) grandEl.innerText = `Total: ¥ ${grandJPY} | $ ${grandTWD}`;
+        }
+
+        function updateExpTitle(idx, val) { expenseData[idx].dateTitle = val; localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData)); triggerSyncToCloud(); }
+        function addExpItem(idx) { expenseData[idx].items.push({ name: '', price: '', curr: 'JPY', cat: 'food' }); renderExpenseList(); triggerSyncToCloud(); }
+        function deleteExpItem(dIdx, iIdx) { expenseData[dIdx].items.splice(iIdx, 1); renderExpenseList(); triggerSyncToCloud(); }
+        function updateExpItem(dIdx, iIdx, field, val) { 
+            expenseData[dIdx].items[iIdx][field] = val; 
+            if(field === 'price' || field === 'curr') recalculateTotals();
+            localStorage.setItem('wbc_expense_v1', JSON.stringify(expenseData)); 
+            triggerSyncToCloud(); 
+        }
+
+        // --- Packing List Logic ---
+        let packingData = JSON.parse(localStorage.getItem('wbc_packing_v1')) || [
+            { id: 1, text: '護照', qty: 1, checked: false }, 
+            { id: 2, text: '日幣', qty: 1, checked: false }, 
+            { id: 3, text: '網卡', qty: 1, checked: false }, 
+            { id: 4, text: '球衣', qty: 1, checked: false }
+        ];
+        function renderPackingList() {
+            const table = document.getElementById('packing-table-body'); 
+            table.innerHTML = '';
+            packingData.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                const qty = item.qty || 1;
+                tr.innerHTML = `
+                    <td style="width:30px; text-align:center;">
+                        <input type="checkbox" class="packing-check" ${item.checked ? 'checked' : ''} onchange="togglePackingCheck(${index})">
+                    </td>
+                    <td>
+                        <input type="text" class="packing-input ${item.checked ? 'checked' : ''}" value="${item.text}" oninput="updatePackingText(${index}, this.value)">
+                    </td>
+                    <td style="width:40px; text-align:center;">
+                        <input type="number" class="qty-input" value="${qty}" oninput="updatePackingQty(${index}, this.value)">
+                    </td>
+                    <td style="width:30px; text-align:center;">
+                        <button class="packing-del" onclick="deletePackingItem(${index})">×</button>
+                    </td>
+                `;
+                table.appendChild(tr);
+            });
+            localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData));
+        }
+        function addPackingItem() { packingData.push({ id: Date.now(), text: '', qty: 1, checked: false }); renderPackingList(); triggerSyncToCloud(); }
+        function deletePackingItem(index) { packingData.splice(index, 1); renderPackingList(); triggerSyncToCloud(); }
+        function togglePackingCheck(index) { packingData[index].checked = !packingData[index].checked; renderPackingList(); triggerSyncToCloud(); }
+        function updatePackingText(index, value) { packingData[index].text = value; localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData)); triggerSyncToCloud(); }
+        function updatePackingQty(index, value) { packingData[index].qty = value; localStorage.setItem('wbc_packing_v1', JSON.stringify(packingData)); triggerSyncToCloud(); }
+
+        // Calculator (Dual Proxy Fetch for Stability)
+        async function fetchRate() {
+            if (!navigator.onLine) { document.getElementById('rate-source').innerText = `⚠️ 資料來源: 預設值 (目前離線)`; return; }
+            try {
+                let text = '';
+                const botUrl = 'https://rate.bot.com.tw/xrt/flcsv/0/day';
+                
+                try {
+                    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(botUrl)}`);
+                    const data = await res.json();
+                    if(data && data.contents) text = data.contents;
+                    else throw new Error("No contents");
+                } catch(e1) {
+                    const res2 = await fetch(`https://api.codetabs.com/v1/proxy?quest=${botUrl}`);
+                    text = await res2.text();
+                }
+
+                if(!text) throw new Error("Fetch empty");
+
+                const lines = text.split('\n');
+                const jpyLine = lines.find(line => line.includes('JPY'));
+                if(jpyLine) {
+                    const cols = jpyLine.split(',');
+                    let cashSell = parseFloat(cols[12]);
+                    if (isNaN(cashSell) || cashSell === 0) cashSell = parseFloat(cols[2]); 
+                    
+                    if(!isNaN(cashSell) && cashSell > 0) {
+                        currentRate = cashSell;
+                        document.getElementById('rate-val').innerText = currentRate.toFixed(4);
+                        const now = new Date();
+                        document.getElementById('rate-source').innerText = `資料來源: 台灣銀行 (現金賣出) | 更新: ${now.toLocaleTimeString()}`;
+                    }
+                }
+            } catch(e) { 
+                console.log('BOT Fetch Failed', e);
+                document.getElementById('rate-source').innerText = `⚠️ 匯率連線失敗，使用預設值`;
+            }
+        }
+
+        function calc(source) {
+            const jpy = parseFloat(document.getElementById('input-jpy').value);
+            const twd = parseFloat(document.getElementById('input-twd').value);
+            if (source === 'jpy' && !isNaN(jpy)) document.getElementById('input-twd').value = (jpy * currentRate).toFixed(0);
+            else if (source === 'twd' && !isNaN(twd)) document.getElementById('input-jpy').value = (twd / currentRate).toFixed(0);
+        }
+        function resetCalc() { document.getElementById('input-jpy').value = ''; document.getElementById('input-twd').value = ''; }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchRate(); 
+            
+            document.getElementById('input-jpy').addEventListener('input', () => calc('jpy'));
+            document.getElementById('input-twd').addEventListener('input', () => calc('twd'));
+            
+            renderPackingList();
+            renderShoppingList();
+            renderExpenseList(); 
+            initChart(); 
+            syncFromCloud(); 
+            
+            setTimeout(() => updateSliderHeight('d1'), 100);
+        });
+    </script>
+</body>
+</html>
